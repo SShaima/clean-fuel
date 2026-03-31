@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Fuel — Sugar-Free Living for Clear Skin & Sharp Mind</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#faf9f6;--text:#1a1a1a;--accent:#4a7c59;--accent2:#c2956b;
+    --card:#fff;--border:#e8e4df;--muted:#6b6560;--soft-green:#e8f0e4;
+    --warm:#fdf6ee;--radius:16px;--shadow:0 2px 20px rgba(0,0,0,.06);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;background:rgba(250,249,246,.92);backdrop-filter:blur(12px);z-index:100;border-bottom:1px solid var(--border);transition:box-shadow .3s}
+  nav.scrolled{box-shadow:0 2px 30px rgba(0,0,0,.08)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--accent);text-decoration:none}
+  .logo span{color:var(--accent2)}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:500;padding:6px 14px;border-radius:99px;transition:all .2s}
+  .nav-links a:hover,.nav-links a.active{background:var(--soft-green);color:var(--accent)}
+  .mobile-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text)}
+
+  /* HERO */
+  .hero{padding:140px 24px 80px;text-align:center;background:linear-gradient(180deg,var(--warm) 0%,var(--bg) 100%)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:20px;max-width:800px;margin-left:auto;margin-right:auto}
+  .hero h1 em{color:var(--accent);font-style:italic}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 32px;line-height:1.8}
+  .hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+  .hero-tags span{background:var(--soft-green);color:var(--accent);padding:8px 18px;border-radius:99px;font-size:.85rem;font-weight:500}
+  .scroll-btn{display:inline-block;padding:14px 36px;background:var(--accent);color:#fff;text-decoration:none;border-radius:99px;font-weight:600;font-size:.95rem;transition:all .25s;border:none;cursor:pointer}
+  .scroll-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(74,124,89,.3)}
+
+  /* SECTIONS */
+  section{padding:80px 24px}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:8px}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:16px;line-height:1.2}
+  .section-subtitle{color:var(--muted);font-size:1.05rem;max-width:650px;margin-bottom:48px;line-height:1.8}
+
+  /* CARDS GRID */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card-emoji{font-size:2rem;margin-bottom:12px}
+  .card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.92rem;line-height:1.7}
+  .card-tag{display:inline-block;background:var(--soft-green);color:var(--accent);padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:600;margin-top:12px}
+
+  /* RECIPE CARDS */
+  .recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+  .recipe-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s}
+  .recipe-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .recipe-header{padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start}
+  .recipe-header h3{font-size:1.1rem;font-weight:700;flex:1}
+  .recipe-time{font-size:.78rem;color:var(--accent);background:var(--soft-green);padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:12px}
+  .recipe-body{padding:12px 24px 24px}
+  .recipe-body p{color:var(--muted);font-size:.88rem;margin-bottom:12px;line-height:1.7}
+  .recipe-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .recipe-meta span{font-size:.72rem;padding:3px 10px;border-radius:99px;font-weight:600}
+  .tag-meal{background:#e3ecf6;color:#3a6ea5}
+  .tag-dessert{background:#f6e8f0;color:#a05080}
+  .tag-snack{background:#fef3e2;color:#b07830}
+  .tag-drink{background:#e2f4f0;color:#2a8a6e}
+  .tag-breakfast{background:#f0ebe3;color:#7a6040}
+  .tag-side{background:#eee8f6;color:#6a4ea0}
+  .ingredients-toggle{background:none;border:1px solid var(--border);border-radius:10px;padding:10px 16px;width:100%;text-align:left;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--text);transition:all .2s;font-family:inherit}
+  .ingredients-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .ingredients-content{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .ingredients-content.open{max-height:1200px}
+  .ingredients-content ul{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
+  .ingredients-content ol{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
+  .ingredients-content h4{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--text)}
+
+  /* FILTER BAR */
+  .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+  .filter-btn{padding:8px 18px;border:1px solid var(--border);border-radius:99px;background:var(--card);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:inherit;color:var(--muted)}
+  .filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* SWAP TABLE */
+  .swap-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+  .swap-table th{background:var(--accent);color:#fff;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:14px 20px;text-align:left}
+  .swap-table td{padding:14px 20px;font-size:.9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .swap-table tr:last-child td{border-bottom:none}
+  .swap-table tr:hover td{background:var(--warm)}
+  .bad{color:#c0392b;font-weight:600}
+  .good{color:var(--accent);font-weight:600}
+
+  /* INFO BOXES */
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .info-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+  .info-box h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+  .info-box ul{padding-left:20px;color:var(--muted);font-size:.9rem;line-height:2}
+
+  /* WEEKLY PLAN */
+  .week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .day-card h3{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .day-card h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent2);margin-top:10px;margin-bottom:4px}
+  .day-card p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+  /* TIPS */
+  .tip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .tip{background:var(--card);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:22px;box-shadow:var(--shadow)}
+  .tip h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
+  .tip p{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+  /* TIMELINE / JOURNEY */
+  .journey{position:relative;padding-left:40px}
+  .journey::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--border)}
+  .journey-step{position:relative;margin-bottom:36px}
+  .journey-step::before{content:'';position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .journey-step h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+  .journey-step p{color:var(--muted);font-size:.9rem;line-height:1.7}
+
+  /* ACCORDION */
+  .faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:var(--card)}
+  .faq-q{padding:18px 24px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.95rem;transition:background .2s}
+  .faq-q:hover{background:var(--warm)}
+  .faq-q::after{content:'+';font-size:1.3rem;color:var(--accent);transition:transform .3s}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .faq-item.open .faq-a{max-height:600px}
+  .faq-a p{padding:0 24px 18px;color:var(--muted);font-size:.9rem;line-height:1.8}
+
+  /* FOOTER */
+  footer{text-align:center;padding:48px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+  footer p{margin-bottom:6px}
+
+  /* BACK TO TOP */
+  .back-top{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.15);opacity:0;transform:translateY(20px);transition:all .3s;z-index:99}
+  .back-top.show{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px;border-bottom:1px solid var(--border);gap:4px}
+    .nav-links.open{display:flex}
+    .mobile-toggle{display:block}
+    .card-grid,.recipe-grid,.info-grid,.week-grid,.tip-grid{grid-template-columns:1fr}
+    .swap-table{font-size:.8rem}
+    .swap-table td,.swap-table th{padding:10px 12px}
+    section{padding:60px 16px}
+  }
+
+  /* SEARCH */
+  .search-box{position:relative;max-width:400px;margin-bottom:24px}
+  .search-box input{width:100%;padding:12px 18px 12px 44px;border:1px solid var(--border);border-radius:99px;font-size:.9rem;font-family:inherit;background:var(--card);transition:border-color .2s;outline:none}
+  .search-box input:focus{border-color:var(--accent)}
+  .search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+
+  /* DARK MODE TOGGLE */
+  .dark-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s}
+
+  body.dark{--bg:#1a1a1a;--text:#e8e4df;--card:#242424;--border:#333;--muted:#999;--soft-green:#1e3328;--warm:#2a2420}
+  body.dark nav{background:rgba(26,26,26,.92)}
+  body.dark .swap-table tr:hover td{background:#2a2a2a}
+
+  .highlight{background:linear-gradient(120deg,var(--soft-green) 0%,var(--soft-green) 100%);padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Clean<span>Fuel</span></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <div class="nav-links">
+      <a href="#why">Why Quit Sugar</a>
+      <a href="#journey">Your Journey</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#swaps">Shop Swaps</a>
+      <a href="#mealplan">Meal Plan</a>
+      <a href="#skin">Skin & Brain</a>
+      <a href="#tips">Tips</a>
+      <a href="#faq">FAQ</a>
+      <button class="dark-toggle" onclick="document.body.classList.toggle('dark')" title="Toggle dark mode">&#9789;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Break Free from Sugar. <em>Feel the Difference.</em></h1>
+  <p>A complete guide to eating clean — with real recipes, shop alternatives, and a roadmap to clearer skin and sharper thinking. No fads, no deprivation, just real food.</p>
+  <div class="hero-tags">
+    <span>Clear Skin</span>
+    <span>Mental Clarity</span>
+    <span>No Artificial Sugar</span>
+    <span>Real Recipes</span>
+    <span>Shop Guide</span>
+  </div>
+  <a href="#recipes" class="scroll-btn">Explore Recipes &darr;</a>
+</section>
+
+<!-- WHY QUIT SUGAR -->
+<section id="why" style="background:var(--warm)">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <div class="section-title">Why Sugar Is Wrecking Your Skin & Brain</div>
+    <div class="section-subtitle">Refined sugar and artificial sweeteners cause inflammation, blood sugar spikes, brain fog, and accelerated skin ageing. Here's what's really going on.</div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-emoji">&#x1F9E0;</div>
+        <h3>Brain Fog & Energy Crashes</h3>
+        <p>Sugar causes rapid blood glucose spikes followed by crashes. This rollercoaster leads to brain fog, poor concentration, irritability, and constant cravings for more sugar — a vicious cycle.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F9D1;&#x200D;&#x1F3A4;</div>
+        <h3>Acne & Premature Ageing</h3>
+        <p>Sugar triggers insulin spikes that increase sebum production and inflammation — the two main drivers of acne. It also causes glycation, where sugar molecules damage collagen and elastin, making skin age faster.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F50B;</div>
+        <h3>Gut Disruption</h3>
+        <p>Refined sugar feeds harmful gut bacteria and yeast (especially Candida), crowding out beneficial microbes. Poor gut health is directly linked to skin conditions, mood issues, and weakened immunity.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F48A;</div>
+        <h3>The Addiction Loop</h3>
+        <p>Sugar activates the same dopamine reward pathways as addictive drugs. The more you eat, the more you need. But the good news: cravings dramatically reduce after just 7-14 days of cutting it out.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x26A0;&#xFE0F;</div>
+        <h3>Hidden Sugars Are Everywhere</h3>
+        <p>Bread, sauces, yoghurt, granola, "health" bars, fruit juice — sugar hides in over 70% of packaged foods under 50+ different names. Learning to read labels is essential.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x2728;</div>
+        <h3>The Good News</h3>
+        <p>Most people notice clearer skin within 2-4 weeks, better focus within days, and reduced cravings within 1-2 weeks. Your body adapts faster than you think.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section id="journey">
+  <div class="container">
+    <div class="section-label">The Roadmap</div>
+    <div class="section-title">What to Expect When You Quit Sugar</div>
+    <div class="section-subtitle">Your body will adjust. Here's a realistic timeline so you know what's coming.</div>
+    <div class="journey">
+      <div class="journey-step">
+        <h3>Days 1-3: The Hardest Part</h3>
+        <p>Strong cravings, headaches, irritability, low energy. This is sugar withdrawal — your dopamine system is recalibrating. Stay hydrated, eat filling meals with protein and healthy fats. Keep fruit on hand for when cravings hit hardest.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Days 4-7: Cravings Start Shifting</h3>
+        <p>Cravings reduce in intensity. You might feel tired or foggy still, but meals start tasting richer. Your palate is resetting. Natural sweetness in fruit, sweet potato, and carrots becomes more noticeable.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Week 2: Energy Stabilises</h3>
+        <p>No more afternoon crashes. Consistent, even energy through the day. Sleep often improves. Skin may temporarily break out as toxins clear — this is normal and passes quickly.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Week 3-4: Visible Skin Changes</h3>
+        <p>Less inflammation, fewer new breakouts, skin tone begins evening out. Mental clarity sharpens noticeably. You stop thinking about sweets constantly. Food tastes more vibrant.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Month 2+: The New Normal</h3>
+        <p>Sugar-laden foods start tasting "too sweet." Your baseline energy, focus, and skin quality are noticeably better. The occasional treat doesn't derail you because the addiction cycle is broken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" style="background:var(--warm)">
+  <div class="container">
+    <div class="section-label">The Kitchen</div>
+    <div class="section-title">Sugar-Free Recipes That Actually Taste Amazing</div>
+    <div class="section-subtitle">Every recipe below uses zero refined sugar or artificial sweeteners. Sweetness comes from whole fruits, dates, or natural sources only.</div>
+
+    <div class="search-box">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="recipeSearch" placeholder="Search recipes..." oninput="filterRecipes()">
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCategory('all',this)">All</button>
+      <button class="filter-btn" onclick="filterCategory('breakfast',this)">Breakfast</button>
+      <button class="filter-btn" onclick="filterCategory('meal',this)">Main Meals</button>
+      <button class="filter-btn" onclick="filterCategory('side',this)">Sides</button>
+      <button class="filter-btn" onclick="filterCategory('dessert',this)">Desserts & Cake</button>
+      <button class="filter-btn" onclick="filterCategory('snack',this)">Snacks</button>
+      <button class="filter-btn" onclick="filterCategory('drink',this)">Drinks</button>
+    </div>
+
+    <div class="recipe-grid" id="recipeGrid">
+
+      <!-- BREAKFAST RECIPES -->
+      <div class="recipe-card" data-cat="breakfast" data-name="Banana Oat Pancakes">
+        <div class="recipe-header"><h3>Banana Oat Pancakes</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Fluffy, naturally sweet pancakes made with just a few ingredients. Kids love these too.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 ripe bananas, mashed</li>
+              <li>1 cup rolled oats (blended into flour)</li>
+              <li>2 eggs</li>
+              <li>1/2 tsp cinnamon</li>
+              <li>1/2 tsp baking powder</li>
+              <li>Pinch of salt</li>
+              <li>Coconut oil for cooking</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend oats into flour. Mix all dry ingredients.</li>
+              <li>Mash bananas, beat in eggs, combine with dry mix.</li>
+              <li>Heat coconut oil in a pan over medium heat.</li>
+              <li>Pour small circles, cook 2-3 min each side until golden.</li>
+              <li>Serve with fresh berries and a drizzle of natural nut butter.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Overnight Oats with Chia">
+        <div class="recipe-header"><h3>Overnight Oats with Chia</h3><span class="recipe-time">5 min + overnight</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Zero-effort breakfast that's ready when you wake up. Creamy, filling, and fully customisable.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1/2 cup rolled oats</li>
+              <li>1 tbsp chia seeds</li>
+              <li>3/4 cup unsweetened almond milk (or oat milk)</li>
+              <li>1/2 mashed banana or 2 chopped dates</li>
+              <li>1/2 tsp vanilla extract</li>
+              <li>Pinch of cinnamon</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix everything in a jar or container.</li>
+              <li>Stir well, seal, and refrigerate overnight.</li>
+              <li>In the morning, top with berries, nuts, or coconut flakes.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Veggie Scrambled Eggs">
+        <div class="recipe-header"><h3>Veggie Scrambled Eggs</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Protein-packed, savoury breakfast that keeps you full until lunch. Great for skin-friendly nutrients.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>3 eggs</li>
+              <li>Handful of spinach</li>
+              <li>1/4 avocado, sliced</li>
+              <li>Cherry tomatoes, halved</li>
+              <li>1 tbsp olive oil or butter</li>
+              <li>Salt, pepper, turmeric pinch</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil/butter in pan. Toss in spinach and tomatoes, cook 1 minute.</li>
+              <li>Beat eggs with turmeric, salt, pepper. Pour into pan.</li>
+              <li>Gently scramble on low heat until just set (stay creamy).</li>
+              <li>Serve with avocado on sourdough or on its own.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Berry Smoothie Bowl">
+        <div class="recipe-header"><h3>Berry Smoothie Bowl</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Thick, creamy smoothie bowl loaded with antioxidants. Like ice cream for breakfast but actually healthy.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup frozen mixed berries</li>
+              <li>1 frozen banana</li>
+              <li>1/4 cup unsweetened yoghurt (coconut or Greek)</li>
+              <li>Splash of almond milk</li>
+              <li>Toppings: granola (no added sugar), coconut flakes, chia seeds, sliced fruit</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend berries, banana, yoghurt and a tiny splash of milk until thick (thicker than a smoothie).</li>
+              <li>Pour into bowl, add toppings.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN MEAL RECIPES -->
+      <div class="recipe-card" data-cat="meal" data-name="One-Pan Lemon Herb Chicken with Roasted Veg">
+        <div class="recipe-header"><h3>One-Pan Lemon Herb Chicken with Roasted Veg</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Easy weeknight dinner — everything on one tray, minimal washing up, maximum flavour.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 chicken thighs (bone-in, skin-on)</li>
+              <li>2 courgettes, chunked</li>
+              <li>1 red pepper, chunked</li>
+              <li>1 red onion, wedged</li>
+              <li>Handful cherry tomatoes</li>
+              <li>3 tbsp olive oil</li>
+              <li>Juice of 1 lemon</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tsp dried oregano, 1 tsp paprika</li>
+              <li>Salt and pepper</li>
+              <li>Fresh parsley for serving</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 200°C / 400°F.</li>
+              <li>Toss veg with 2 tbsp olive oil, salt, pepper on a large baking tray.</li>
+              <li>Mix remaining oil with lemon, garlic, oregano, paprika. Rub over chicken.</li>
+              <li>Nestle chicken on top of veg, skin-side up.</li>
+              <li>Roast 35-40 min until chicken is golden and cooked through.</li>
+              <li>Scatter with parsley. Serve with brown rice or as is.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Salmon with Sweet Potato & Greens">
+        <div class="recipe-header"><h3>Salmon with Sweet Potato & Greens</h3><span class="recipe-time">30 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Omega-3 rich salmon is one of the best foods for skin. Combined with sweet potato for slow-release energy.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 salmon fillets</li>
+              <li>1 large sweet potato, cubed</li>
+              <li>Big handful of kale or tenderstem broccoli</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1 lemon</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 200°C. Toss sweet potato in 1 tbsp oil, paprika, salt. Roast 15 min.</li>
+              <li>Add salmon and greens to the tray. Drizzle with remaining oil, squeeze lemon over.</li>
+              <li>Roast another 12-15 min until salmon is flaky.</li>
+              <li>Serve with extra lemon wedges.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Turkey Mince Lettuce Wraps">
+        <div class="recipe-header"><h3>Turkey Mince Lettuce Wraps</h3><span class="recipe-time">20 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Light, fresh, and packed with protein. Asian-inspired flavours without any sugar-laden sauces.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>500g turkey mince</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 tbsp fresh ginger, grated</li>
+              <li>2 tbsp coconut aminos (or tamari)</li>
+              <li>1 tbsp sesame oil</li>
+              <li>1 carrot, grated</li>
+              <li>3 spring onions, sliced</li>
+              <li>Iceberg or butter lettuce leaves</li>
+              <li>Fresh coriander and lime to serve</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat sesame oil. Cook garlic and ginger 30 seconds.</li>
+              <li>Add turkey mince, break up, cook until browned.</li>
+              <li>Add coconut aminos, carrot, spring onions. Stir 2 min.</li>
+              <li>Spoon into lettuce cups. Top with coriander and lime.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Creamy Coconut Lentil Curry">
+        <div class="recipe-header"><h3>Creamy Coconut Lentil Curry</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Comforting, rich, budget-friendly. Lentils are incredible for skin (zinc + fibre) and this is properly delicious.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup red lentils, rinsed</li>
+              <li>1 can (400ml) full-fat coconut milk</li>
+              <li>1 can chopped tomatoes</li>
+              <li>1 onion, diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tbsp fresh ginger, grated</li>
+              <li>2 tsp curry powder</li>
+              <li>1 tsp turmeric, 1 tsp cumin</li>
+              <li>Big handful of spinach</li>
+              <li>1 tbsp coconut oil</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat coconut oil. Cook onion 5 min, add garlic and ginger, cook 1 min.</li>
+              <li>Add all spices, stir 30 seconds until fragrant.</li>
+              <li>Add lentils, coconut milk, tomatoes, and 1 cup water.</li>
+              <li>Simmer 20-25 min until lentils are soft and creamy.</li>
+              <li>Stir in spinach until wilted. Season to taste.</li>
+              <li>Serve over brown rice or with flatbread.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Mediterranean Stuffed Peppers">
+        <div class="recipe-header"><h3>Mediterranean Stuffed Peppers</h3><span class="recipe-time">45 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Colourful, satisfying, and loaded with anti-inflammatory ingredients.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 large bell peppers, halved and deseeded</li>
+              <li>1 cup cooked quinoa or brown rice</li>
+              <li>1 can chickpeas, drained</li>
+              <li>100g feta cheese, crumbled</li>
+              <li>Handful sun-dried tomatoes (no sugar ones), chopped</li>
+              <li>Handful olives, chopped</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tsp dried oregano</li>
+              <li>Fresh basil</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 190°C.</li>
+              <li>Mix quinoa, chickpeas, feta, tomatoes, olives, oregano, oil.</li>
+              <li>Stuff pepper halves with mixture.</li>
+              <li>Place in baking dish, drizzle with oil, cover with foil.</li>
+              <li>Bake 25 min covered, then 10 min uncovered.</li>
+              <li>Top with fresh basil.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Beef & Vegetable Stir-Fry">
+        <div class="recipe-header"><h3>Beef & Vegetable Stir-Fry</h3><span class="recipe-time">20 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Quick, nutrient-dense, and way better than takeaway. Uses coconut aminos instead of sugary soy sauce.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g beef sirloin, thinly sliced</li>
+              <li>1 broccoli head, cut into florets</li>
+              <li>1 red pepper, sliced</li>
+              <li>1 courgette, sliced</li>
+              <li>2 tbsp coconut aminos</li>
+              <li>1 tbsp sesame oil</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>Sesame seeds to garnish</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat sesame oil in a wok on high. Sear beef 2 min. Remove.</li>
+              <li>Add veg, stir-fry 3-4 min until tender-crisp.</li>
+              <li>Return beef, add garlic, ginger, coconut aminos.</li>
+              <li>Toss 1 min. Serve over cauliflower rice or brown rice.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Baked Cod with Herb Crust">
+        <div class="recipe-header"><h3>Baked Cod with Herb Crust</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Light, flaky white fish with a crispy almond-herb crust. Great for omega-3 and skin health.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 cod fillets</li>
+              <li>3 tbsp ground almonds</li>
+              <li>1 tbsp fresh parsley, chopped</li>
+              <li>1 tsp lemon zest</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 garlic clove, minced</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 200°C.</li>
+              <li>Mix almonds, parsley, lemon zest, garlic, oil, salt, pepper.</li>
+              <li>Place cod on lined tray, press crust mixture on top.</li>
+              <li>Bake 15-18 min until fish flakes and crust is golden.</li>
+              <li>Serve with roasted vegetables or salad.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE RECIPES -->
+      <div class="recipe-card" data-cat="side" data-name="Roasted Cauliflower with Tahini">
+        <div class="recipe-header"><h3>Roasted Cauliflower with Tahini</h3><span class="recipe-time">30 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Caramelised, nutty, and addictive. This turns cauliflower haters into cauliflower lovers.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cauliflower, cut into florets</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tsp cumin, 1/2 tsp smoked paprika</li>
+              <li>2 tbsp tahini</li>
+              <li>1 tbsp lemon juice</li>
+              <li>Pomegranate seeds and parsley to garnish</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 220°C. Toss cauliflower in oil and spices.</li>
+              <li>Spread on tray, roast 25 min until charred edges.</li>
+              <li>Thin tahini with lemon juice and 1 tbsp water.</li>
+              <li>Drizzle tahini over cauliflower, scatter with pomegranate and parsley.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Garlic Butter Mushrooms">
+        <div class="recipe-header"><h3>Garlic Butter Mushrooms</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Rich, savoury, and deeply satisfying. Goes with everything.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g mixed mushrooms, sliced</li>
+              <li>2 tbsp butter (or ghee)</li>
+              <li>3 garlic cloves, minced</li>
+              <li>Fresh thyme</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Melt butter on high heat. Add mushrooms, don't overcrowd.</li>
+              <li>Let them sit 2-3 min to get golden, then stir.</li>
+              <li>Add garlic and thyme, cook 1-2 min more. Season.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Simple Homemade Hummus">
+        <div class="recipe-header"><h3>Simple Homemade Hummus</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Way better than shop-bought, no weird additives, and costs pennies.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 can chickpeas, drained (save liquid)</li>
+              <li>2 tbsp tahini</li>
+              <li>1 garlic clove</li>
+              <li>Juice of 1 lemon</li>
+              <li>2 tbsp olive oil + extra for drizzling</li>
+              <li>1/2 tsp cumin</li>
+              <li>Salt</li>
+              <li>2-3 tbsp chickpea water (aquafaba)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend everything in a food processor until silky smooth.</li>
+              <li>Add chickpea water a tablespoon at a time for desired consistency.</li>
+              <li>Serve drizzled with olive oil and a dash of paprika.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERT RECIPES (the important ones!) -->
+      <div class="recipe-card" data-cat="dessert" data-name="Date & Walnut Cake (Tea-Time Special)">
+        <div class="recipe-header"><h3>Date & Walnut Cake</h3><span class="recipe-time">45 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert / Cake</span></div>
+          <p><strong>Your tea-time cake replacement!</strong> Dense, moist, and naturally sweet from dates. Pairs perfectly with a cup of tea.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>200g Medjool dates, pitted and soaked in hot water 10 min</li>
+              <li>3 eggs</li>
+              <li>100g ground almonds</li>
+              <li>50g oat flour (blend oats)</li>
+              <li>60g walnuts, chopped</li>
+              <li>60g melted coconut oil</li>
+              <li>1 tsp baking powder</li>
+              <li>1 tsp vanilla extract</li>
+              <li>1 tsp cinnamon</li>
+              <li>Pinch of nutmeg and salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 170°C. Line a loaf tin with baking paper.</li>
+              <li>Drain dates and blend into a smooth paste with coconut oil.</li>
+              <li>Beat eggs, add date paste, vanilla. Mix well.</li>
+              <li>Fold in ground almonds, oat flour, baking powder, cinnamon, nutmeg, salt.</li>
+              <li>Fold in most of the walnuts, saving some for the top.</li>
+              <li>Pour into tin, scatter remaining walnuts on top.</li>
+              <li>Bake 30-35 min until a skewer comes out clean.</li>
+              <li>Let cool 15 min before slicing. Serve with tea!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Banana Bread (No Sugar)">
+        <div class="recipe-header"><h3>Banana Bread (No Sugar)</h3><span class="recipe-time">50 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert / Cake</span></div>
+          <p>Classic comfort bake, sweetened only by ripe bananas. Perfect warm with butter and a cuppa.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>3 very ripe bananas, mashed</li>
+              <li>2 eggs</li>
+              <li>80ml melted coconut oil (or butter)</li>
+              <li>200g wholemeal flour (or oat flour)</li>
+              <li>1 tsp baking soda</li>
+              <li>1 tsp cinnamon</li>
+              <li>1 tsp vanilla extract</li>
+              <li>Pinch of salt</li>
+              <li>Optional: handful of walnuts or dark choc chips (85%+)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 175°C. Line a loaf tin.</li>
+              <li>Mix wet: mashed bananas, eggs, melted coconut oil, vanilla.</li>
+              <li>Mix dry: flour, baking soda, cinnamon, salt.</li>
+              <li>Fold dry into wet until just combined (don't overmix).</li>
+              <li>Fold in nuts/choc chips if using.</li>
+              <li>Pour into tin, bake 40-45 min until golden and set.</li>
+              <li>Cool 10 min in tin, then transfer to wire rack.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Chocolate Avocado Mousse">
+        <div class="recipe-header"><h3>Chocolate Avocado Mousse</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Ridiculously creamy and rich. You genuinely cannot taste the avocado. Guests will never guess.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 ripe avocados</li>
+              <li>4 tbsp raw cacao powder</li>
+              <li>4 Medjool dates, pitted (or 3 tbsp raw honey)</li>
+              <li>1/4 cup coconut milk</li>
+              <li>1 tsp vanilla extract</li>
+              <li>Pinch of sea salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend everything in a food processor until completely smooth.</li>
+              <li>Taste and adjust — more cacao for deeper chocolate, more dates for sweeter.</li>
+              <li>Chill 30 min for best texture.</li>
+              <li>Serve in small cups topped with berries or cacao nibs.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Almond Flour Cookies">
+        <div class="recipe-header"><h3>Almond Flour Cookies</h3><span class="recipe-time">20 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Chewy, buttery cookies perfect for tea dunking. Only 5 ingredients.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>200g almond flour</li>
+              <li>3 tbsp melted coconut oil</li>
+              <li>3 tbsp raw honey (or mashed banana for fully sugar-free)</li>
+              <li>1 tsp vanilla extract</li>
+              <li>Pinch of sea salt</li>
+              <li>Optional: 2 tbsp dark chocolate chips (85%+)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 175°C.</li>
+              <li>Mix all ingredients until a dough forms.</li>
+              <li>Roll into balls, flatten slightly on lined baking tray.</li>
+              <li>Bake 10-12 min until edges are golden.</li>
+              <li>Let cool on tray (they firm up as they cool).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Baked Cinnamon Apples">
+        <div class="recipe-header"><h3>Baked Cinnamon Apples</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Like apple crumble but simpler and healthier. Warm, cozy, and naturally sweet.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 apples, cored and sliced</li>
+              <li>2 tbsp coconut oil, melted</li>
+              <li>1 tsp cinnamon</li>
+              <li>1/4 cup rolled oats</li>
+              <li>2 tbsp chopped pecans or almonds</li>
+              <li>1 tbsp raw honey (optional)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 190°C.</li>
+              <li>Toss apple slices with half the coconut oil and cinnamon in a baking dish.</li>
+              <li>Mix oats, nuts, remaining oil. Scatter over apples.</li>
+              <li>Bake 20-25 min until apples are soft and topping is golden.</li>
+              <li>Serve warm with a dollop of natural yoghurt.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Coconut Bliss Balls">
+        <div class="recipe-header"><h3>Coconut Bliss Balls</h3><span class="recipe-time">15 min + chill</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Sweet, fudgy no-bake treats. Meal prep a batch on Sunday and you have desserts all week.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup Medjool dates, pitted</li>
+              <li>1 cup desiccated coconut + extra for rolling</li>
+              <li>1/2 cup almond butter</li>
+              <li>2 tbsp raw cacao powder</li>
+              <li>1 tbsp coconut oil</li>
+              <li>Pinch of salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend all ingredients in a food processor until sticky dough forms.</li>
+              <li>Roll into small balls (about 15-18).</li>
+              <li>Roll in extra coconut.</li>
+              <li>Chill in fridge 30 min. Store in fridge up to 2 weeks.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNACKS -->
+      <div class="recipe-card" data-cat="snack" data-name="Apple Slices with Almond Butter">
+        <div class="recipe-header"><h3>Apple Slices with Almond Butter</h3><span class="recipe-time">2 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>The simplest craving killer. The combo of fibre, fat, and natural sweetness genuinely satisfies like a biscuit.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 apple, sliced</li>
+              <li>2 tbsp almond butter (or any nut butter — check label for no added sugar)</li>
+              <li>Optional: sprinkle of cinnamon, chia seeds, or cacao nibs</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Slice apple. Dip in almond butter. Done.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Spiced Roasted Nuts">
+        <div class="recipe-header"><h3>Spiced Roasted Nuts</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Crunchy, savoury, addictive. Make a big batch and bag them up for the week.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 cups mixed raw nuts (almonds, cashews, walnuts)</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1/2 tsp garlic powder</li>
+              <li>1/2 tsp cumin</li>
+              <li>Pinch of cayenne</li>
+              <li>Sea salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 170°C.</li>
+              <li>Toss nuts with oil and spices.</li>
+              <li>Spread on lined tray, bake 10-12 min, stirring halfway.</li>
+              <li>Cool completely (they crisp up more as they cool).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Cucumber Boats with Tuna">
+        <div class="recipe-header"><h3>Cucumber Boats with Tuna</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Fresh, crunchy, protein-rich. A great afternoon pick-me-up.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cucumber, halved lengthways and seeds scooped</li>
+              <li>1 tin tuna, drained</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 tsp lemon juice</li>
+              <li>Diced red onion, salt, pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix tuna with olive oil, lemon, red onion, seasoning.</li>
+              <li>Spoon into cucumber boats. Eat immediately.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Frozen Banana Bites">
+        <div class="recipe-header"><h3>Frozen Banana Bites</h3><span class="recipe-time">10 min + freeze</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Tastes like ice cream. When sugar cravings hit hard, these are your emergency weapon.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 bananas, sliced into rounds</li>
+              <li>100g dark chocolate (85%+), melted</li>
+              <li>Crushed nuts or desiccated coconut</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Place banana slices on a lined tray.</li>
+              <li>Dip each halfway in melted chocolate.</li>
+              <li>Sprinkle with nuts or coconut.</li>
+              <li>Freeze 1-2 hours. Store in freezer bag.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="recipe-card" data-cat="drink" data-name="Golden Turmeric Latte">
+        <div class="recipe-header"><h3>Golden Turmeric Latte</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Anti-inflammatory, warming, and comforting. A perfect afternoon drink or coffee replacement.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup oat milk (or any unsweetened milk)</li>
+              <li>1 tsp turmeric</li>
+              <li>1/2 tsp cinnamon</li>
+              <li>Tiny pinch of black pepper (helps absorb turmeric)</li>
+              <li>1 tsp coconut oil or ghee</li>
+              <li>Optional: tiny bit of raw honey</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Warm milk in a saucepan (don't boil).</li>
+              <li>Whisk in turmeric, cinnamon, pepper, and oil.</li>
+              <li>Pour into mug. Add honey if needed.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Cucumber Mint Infused Water">
+        <div class="recipe-header"><h3>Cucumber Mint Infused Water</h3><span class="recipe-time">2 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Replace fizzy drinks and juice with this. Refreshing and hydrating, great for skin.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 litre water</li>
+              <li>1/2 cucumber, sliced</li>
+              <li>Handful of fresh mint leaves</li>
+              <li>Optional: sliced lemon, few berries</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Add cucumber, mint (and extras) to a jug of water.</li>
+              <li>Refrigerate 1 hour+ for best flavour. Refill throughout the day.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Iced Matcha Latte">
+        <div class="recipe-header"><h3>Iced Matcha Latte</h3><span class="recipe-time">3 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Calm energy without the crash. Matcha is packed with antioxidants — incredible for skin.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 tsp matcha powder</li>
+              <li>2 tbsp hot (not boiling) water</li>
+              <li>1 cup unsweetened oat or almond milk</li>
+              <li>Ice</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Whisk matcha with hot water until smooth (no lumps).</li>
+              <li>Fill glass with ice, pour in milk.</li>
+              <li>Pour matcha over the top. Stir and enjoy.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE BREAKFAST RECIPES === -->
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Sweet Potato Hash with Eggs">
+        <div class="recipe-header"><h3>Sweet Potato Hash with Eggs</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Hearty, colourful, and loaded with slow-release carbs. A proper weekend breakfast.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 large sweet potato, diced small</li>
+              <li>1 red pepper, diced</li>
+              <li>1/2 red onion, diced</li>
+              <li>2 eggs</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1/2 tsp cumin</li>
+              <li>Salt, pepper, fresh coriander</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil in a skillet. Add sweet potato, cook 10 min stirring occasionally.</li>
+              <li>Add pepper, onion, spices. Cook 5 min more until softened.</li>
+              <li>Make 2 wells, crack eggs into them. Cover and cook 4-5 min until whites set.</li>
+              <li>Top with coriander and serve from the pan.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Coconut Flour Waffles">
+        <div class="recipe-header"><h3>Coconut Flour Waffles</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Light, fluffy, grain-free waffles. Top with berries and a drizzle of nut butter for the ultimate breakfast.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1/3 cup coconut flour</li>
+              <li>4 eggs</li>
+              <li>1/4 cup melted coconut oil</li>
+              <li>1/4 cup coconut milk</li>
+              <li>1 tsp vanilla extract</li>
+              <li>1/2 tsp baking powder</li>
+              <li>1 mashed banana for sweetness</li>
+              <li>Pinch of salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Whisk eggs, coconut oil, milk, vanilla, and banana.</li>
+              <li>Add coconut flour, baking powder, salt. Mix until smooth. Let sit 2 min (coconut flour absorbs).</li>
+              <li>Pour into preheated waffle iron. Cook until golden.</li>
+              <li>Serve with fresh berries and almond butter.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Shakshuka (Baked Eggs in Tomato)">
+        <div class="recipe-header"><h3>Shakshuka (Baked Eggs in Tomato)</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Spiced tomato sauce with eggs poached right in. North African comfort food that's naturally sugar-free.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 can chopped tomatoes</li>
+              <li>4 eggs</li>
+              <li>1 onion, diced</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 red pepper, diced</li>
+              <li>1 tsp cumin, 1 tsp paprika, 1/2 tsp chilli flakes</li>
+              <li>1 tbsp olive oil</li>
+              <li>Fresh parsley or coriander</li>
+              <li>Optional: crumbled feta</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil. Cook onion and pepper 5 min. Add garlic and spices, 1 min.</li>
+              <li>Pour in tomatoes, simmer 10 min until thickened.</li>
+              <li>Make 4 wells, crack an egg into each.</li>
+              <li>Cover, cook 5-7 min until whites set, yolks still runny.</li>
+              <li>Top with herbs and feta. Serve with sourdough.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Chia Seed Pudding">
+        <div class="recipe-header"><h3>Chia Seed Pudding</h3><span class="recipe-time">5 min + overnight</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Tapioca-like texture, loaded with omega-3s. Make it the night before, grab and go.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>3 tbsp chia seeds</li>
+              <li>1 cup coconut milk (or any unsweetened milk)</li>
+              <li>1/2 tsp vanilla extract</li>
+              <li>1/2 mashed banana or 2 chopped dates</li>
+              <li>Toppings: mango, passion fruit, toasted coconut</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix chia, milk, vanilla, and sweetener in a jar.</li>
+              <li>Stir well, wait 5 min, stir again (prevents clumping).</li>
+              <li>Refrigerate overnight. Top and serve.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Egg Muffins (Meal Prep)">
+        <div class="recipe-header"><h3>Egg Muffins (Meal Prep)</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Make 12 on Sunday, grab 2 each morning. Portable protein that reheats in 30 seconds.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>8 eggs</li>
+              <li>Handful spinach, chopped</li>
+              <li>1/2 red pepper, diced</li>
+              <li>4 mushrooms, diced</li>
+              <li>2 spring onions, sliced</li>
+              <li>Salt, pepper, pinch of turmeric</li>
+              <li>Optional: crumbled goat cheese</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 180°C. Grease a 12-cup muffin tin.</li>
+              <li>Divide veg evenly among cups.</li>
+              <li>Whisk eggs with seasoning, pour over veg.</li>
+              <li>Bake 18-20 min until puffed and set.</li>
+              <li>Cool. Store in fridge up to 5 days.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="breakfast" data-name="Buckwheat Porridge">
+        <div class="recipe-header"><h3>Buckwheat Porridge</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-breakfast">Breakfast</span></div>
+          <p>Nuttier and more interesting than regular porridge. Buckwheat is gluten-free and high in magnesium.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1/2 cup buckwheat groats</li>
+              <li>1 cup water + 1/2 cup oat milk</li>
+              <li>1/2 tsp cinnamon</li>
+              <li>1 tbsp almond butter</li>
+              <li>1/2 banana, sliced</li>
+              <li>Handful of blueberries</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Rinse buckwheat. Combine with water and milk in a saucepan.</li>
+              <li>Bring to a boil, reduce heat, simmer 10 min stirring occasionally.</li>
+              <li>Stir in cinnamon. Serve topped with almond butter, banana, and berries.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE MAIN MEAL RECIPES === -->
+
+      <div class="recipe-card" data-cat="meal" data-name="Chicken & Vegetable Soup">
+        <div class="recipe-header"><h3>Chicken & Vegetable Soup</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>The ultimate healing food. Gut-soothing, skin-nourishing, and comforting on cold days.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 chicken breasts (or leftover roast chicken)</li>
+              <li>2 carrots, diced</li>
+              <li>2 celery sticks, diced</li>
+              <li>1 onion, diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 litre chicken stock (no added sugar)</li>
+              <li>1 tbsp olive oil</li>
+              <li>Bay leaf, thyme, salt, pepper</li>
+              <li>Handful of kale or spinach</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil. Cook onion, carrot, celery 5 min.</li>
+              <li>Add garlic, cook 1 min. Pour in stock, add herbs and chicken.</li>
+              <li>Simmer 25 min until chicken cooked through.</li>
+              <li>Remove chicken, shred with forks, return to pot.</li>
+              <li>Add greens, cook 2 min. Season to taste.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Lamb Kofta with Tzatziki">
+        <div class="recipe-header"><h3>Lamb Kofta with Tzatziki</h3><span class="recipe-time">30 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Spiced lamb skewers with cooling yoghurt sauce. Restaurant quality, zero sugar.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>500g lamb mince</li>
+              <li>1 small onion, grated</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 tsp cumin, 1 tsp coriander, 1/2 tsp cinnamon</li>
+              <li>Handful fresh parsley and mint, chopped</li>
+              <li>Salt and pepper</li>
+              <li><strong>Tzatziki:</strong> 200g Greek yoghurt, 1/2 cucumber grated & squeezed, 1 garlic clove, lemon juice, mint</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix mince with onion, garlic, spices, herbs, seasoning.</li>
+              <li>Shape into oval koftas around skewers (or just as patties).</li>
+              <li>Grill or pan-fry 4-5 min each side.</li>
+              <li>Mix all tzatziki ingredients. Serve kofta with tzatziki, salad, and flatbread.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Prawn & Courgette Noodles">
+        <div class="recipe-header"><h3>Prawn & Courgette Noodles</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Light, low-carb, and incredibly quick. Spiralised courgette replaces pasta beautifully.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g raw king prawns</li>
+              <li>2 courgettes, spiralised</li>
+              <li>3 garlic cloves, sliced</li>
+              <li>1 red chilli, sliced</li>
+              <li>Juice of 1 lemon</li>
+              <li>2 tbsp olive oil</li>
+              <li>Handful cherry tomatoes, halved</li>
+              <li>Fresh basil</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil. Cook garlic and chilli 30 seconds.</li>
+              <li>Add prawns, cook 2-3 min until pink.</li>
+              <li>Toss in courgette noodles and tomatoes, cook 2 min (don't overcook).</li>
+              <li>Squeeze lemon over, season, scatter basil.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Thai Green Curry (from scratch)">
+        <div class="recipe-header"><h3>Thai Green Curry (from scratch)</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Shop curry pastes are loaded with sugar. This homemade version is fresher and sugar-free.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>400g chicken thigh, sliced (or tofu)</li>
+              <li>1 can coconut milk</li>
+              <li>1 courgette, sliced</li>
+              <li>Handful mangetout or green beans</li>
+              <li>Handful baby spinach</li>
+              <li>Fresh basil and lime</li>
+              <li><strong>Paste:</strong> 2 green chillies, 3 garlic cloves, thumb of ginger, 1 lemongrass stalk, bunch coriander (stems + leaves), 1 tbsp fish sauce, 1 tsp cumin, juice of 1 lime</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blitz all paste ingredients in a food processor.</li>
+              <li>Fry paste in a wok 2 min until fragrant.</li>
+              <li>Add chicken, cook 5 min. Pour in coconut milk.</li>
+              <li>Add veg, simmer 10-15 min. Stir in spinach.</li>
+              <li>Serve over jasmine or brown rice with lime and basil.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Cauliflower Mac & Cheese">
+        <div class="recipe-header"><h3>Cauliflower Mac & Cheese</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Creamy, cheesy comfort food — cauliflower hides beautifully in the sauce adding nutrients without anyone noticing.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g wholemeal or lentil pasta</li>
+              <li>1/2 cauliflower, broken into florets</li>
+              <li>1 cup sharp cheddar, grated</li>
+              <li>1/2 cup milk (any unsweetened)</li>
+              <li>1 tbsp butter</li>
+              <li>1 tsp mustard powder</li>
+              <li>Salt, pepper, pinch of nutmeg</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Cook pasta and cauliflower together until both tender. Drain, reserve pasta.</li>
+              <li>Blend cauliflower with milk, butter, half the cheese, mustard, seasoning until smooth.</li>
+              <li>Toss sauce with pasta. Pour into baking dish, top with remaining cheese.</li>
+              <li>Grill 5 min until golden and bubbly.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Tuna Nicoise Salad">
+        <div class="recipe-header"><h3>Tuna Nicoise Salad</h3><span class="recipe-time">20 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>French classic — substantial enough for dinner, beautiful enough for guests.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 tuna steaks (or 2 tins good quality tuna)</li>
+              <li>200g green beans, blanched</li>
+              <li>4 eggs, soft-boiled (7 min)</li>
+              <li>Handful small potatoes, boiled and halved</li>
+              <li>Handful olives</li>
+              <li>Cherry tomatoes, halved</li>
+              <li>Little gem lettuce</li>
+              <li><strong>Dressing:</strong> 3 tbsp olive oil, 1 tbsp red wine vinegar, 1 tsp Dijon mustard, salt, pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Sear tuna steaks 2 min each side (or drain tinned tuna).</li>
+              <li>Arrange lettuce on plates. Top with beans, potatoes, tomatoes, olives, eggs.</li>
+              <li>Flake tuna over the top.</li>
+              <li>Whisk dressing ingredients and drizzle over.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Chicken Fajita Bowl">
+        <div class="recipe-header"><h3>Chicken Fajita Bowl</h3><span class="recipe-time">25 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>All the fajita flavour without the sugar-packed seasoning packets and wraps.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 chicken breasts, sliced</li>
+              <li>1 red pepper, 1 yellow pepper, sliced</li>
+              <li>1 red onion, sliced</li>
+              <li>1 tsp cumin, 1 tsp paprika, 1/2 tsp chilli powder, 1/2 tsp garlic powder</li>
+              <li>Juice of 1 lime</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 avocado, sliced</li>
+              <li>Brown rice or cauliflower rice</li>
+              <li>Fresh coriander, natural yoghurt, lime wedges</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Toss chicken in spices, lime juice, and 1 tbsp oil.</li>
+              <li>Cook chicken on high heat 5-6 min. Remove.</li>
+              <li>Cook peppers and onion 4 min in remaining oil.</li>
+              <li>Serve in bowls over rice with chicken, avocado, coriander, and yoghurt.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Aubergine & Chickpea Tagine">
+        <div class="recipe-header"><h3>Aubergine & Chickpea Tagine</h3><span class="recipe-time">45 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Moroccan-inspired stew, warmly spiced and incredibly satisfying. Perfect batch-cook meal.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 large aubergine, cubed</li>
+              <li>1 can chickpeas, drained</li>
+              <li>1 can chopped tomatoes</li>
+              <li>1 onion, diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tsp cinnamon, 1 tsp cumin, 1 tsp turmeric, 1/2 tsp ginger</li>
+              <li>2 tbsp olive oil</li>
+              <li>Handful dried apricots (unsulphured), chopped</li>
+              <li>Fresh coriander and flaked almonds</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil. Cook aubergine 5 min until golden. Remove.</li>
+              <li>Cook onion 5 min, add garlic and all spices, 1 min.</li>
+              <li>Add tomatoes, chickpeas, apricots, aubergine, and 1/2 cup water.</li>
+              <li>Simmer 25-30 min until thick and rich.</li>
+              <li>Serve over couscous with coriander and almonds.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Pesto Chicken with Roasted Tomatoes">
+        <div class="recipe-header"><h3>Pesto Chicken with Roasted Tomatoes</h3><span class="recipe-time">30 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Simple Italian-inspired dinner. Make your own pesto to avoid the sugar in shop-bought.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 chicken breasts</li>
+              <li>Vine cherry tomatoes</li>
+              <li>Mozzarella (fresh), sliced</li>
+              <li><strong>Pesto:</strong> 50g fresh basil, 30g pine nuts, 30g parmesan, 1 garlic clove, 80ml olive oil, salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blitz pesto ingredients in a food processor.</li>
+              <li>Butterfly chicken breasts. Spread pesto on top.</li>
+              <li>Place in baking dish with tomatoes. Bake 200°C for 20 min.</li>
+              <li>Add mozzarella slices on chicken, bake 5 min more until melted.</li>
+              <li>Serve with salad or roasted veg.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Black Bean & Sweet Potato Chilli">
+        <div class="recipe-header"><h3>Black Bean & Sweet Potato Chilli</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Vegan powerhouse. Rich, smoky, and freezes brilliantly for lazy future meals.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 cans black beans, drained</li>
+              <li>1 large sweet potato, cubed</li>
+              <li>1 can chopped tomatoes</li>
+              <li>1 onion, diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tbsp cumin, 1 tsp smoked paprika, 1/2 tsp chilli powder</li>
+              <li>1 tbsp olive oil</li>
+              <li>Juice of 1 lime</li>
+              <li>Avocado, coriander, natural yoghurt to serve</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Heat oil. Cook onion 5 min, garlic 1 min, spices 30 seconds.</li>
+              <li>Add sweet potato, tomatoes, beans, and 1 cup water.</li>
+              <li>Simmer 25-30 min until sweet potato is tender.</li>
+              <li>Squeeze in lime. Serve with avocado, coriander, and yoghurt.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Garlic Butter Steak with Asparagus">
+        <div class="recipe-header"><h3>Garlic Butter Steak with Asparagus</h3><span class="recipe-time">20 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Treat night. Iron and zinc-rich steak is incredible for skin repair and brain function.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 sirloin or ribeye steaks</li>
+              <li>1 bunch asparagus, trimmed</li>
+              <li>2 tbsp butter</li>
+              <li>3 garlic cloves, crushed</li>
+              <li>Fresh rosemary and thyme</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Season steaks generously. Let sit at room temp 20 min.</li>
+              <li>Sear in a hot pan with oil 3-4 min each side (medium-rare).</li>
+              <li>Add butter, garlic, herbs. Baste steak with melted butter 1 min.</li>
+              <li>Rest steak 5 min. Meanwhile, cook asparagus in the same pan 3 min.</li>
+              <li>Slice steak, serve with asparagus drizzled with pan juices.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Mushroom Risotto">
+        <div class="recipe-header"><h3>Mushroom Risotto</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Creamy Italian comfort. Requires patience and stirring but the result is worth every minute.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g arborio rice</li>
+              <li>300g mixed mushrooms, sliced</li>
+              <li>1 litre vegetable or chicken stock, warm</li>
+              <li>1 onion, finely diced</li>
+              <li>2 garlic cloves, minced</li>
+              <li>100ml dry white wine (optional)</li>
+              <li>2 tbsp butter</li>
+              <li>40g parmesan, grated</li>
+              <li>Fresh thyme, salt, pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Saut&eacute; mushrooms in half the butter until golden. Set aside.</li>
+              <li>Cook onion 5 min, add garlic 1 min. Add rice, stir 1 min.</li>
+              <li>Add wine if using, stir until absorbed.</li>
+              <li>Add warm stock one ladle at a time, stirring until absorbed before adding next.</li>
+              <li>After 18-20 min, rice should be creamy and al dente.</li>
+              <li>Stir in mushrooms, remaining butter, and parmesan. Season and serve.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="Baked Sweet Potato with Toppings">
+        <div class="recipe-header"><h3>Loaded Baked Sweet Potato</h3><span class="recipe-time">50 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Ridiculously easy — just bake and load up. Sweet potatoes are one of the best complex carbs for steady energy.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 large sweet potatoes</li>
+              <li><strong>Topping Option 1 (Mexican):</strong> black beans, avocado, salsa, coriander, lime, yoghurt</li>
+              <li><strong>Topping Option 2 (Mediterranean):</strong> hummus, roasted peppers, feta, olives, olive oil</li>
+              <li><strong>Topping Option 3 (Protein):</strong> shredded chicken, pesto, spinach, pine nuts</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Prick sweet potatoes, bake at 200°C for 45 min until soft.</li>
+              <li>Split open, fluff insides with a fork.</li>
+              <li>Load with your chosen toppings. Done.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="meal" data-name="One-Pot Chicken & Rice">
+        <div class="recipe-header"><h3>One-Pot Chicken & Rice</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-meal">Main Meal</span></div>
+          <p>Everything cooks together in one pot. Minimal effort, maximum flavour, barely any washing up.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 chicken thighs, bone-in</li>
+              <li>1.5 cups brown rice (or basmati)</li>
+              <li>2.5 cups chicken stock</li>
+              <li>1 onion, diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tsp turmeric, 1 tsp cumin, 1 tsp paprika</li>
+              <li>1 tbsp olive oil</li>
+              <li>Handful olives and lemon slices</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Season and sear chicken skin-side down 5 min. Remove.</li>
+              <li>Cook onion 3 min, garlic and spices 1 min.</li>
+              <li>Add rice, stir 1 min. Pour in stock.</li>
+              <li>Nestle chicken on top, add olives and lemon slices.</li>
+              <li>Cover, simmer 25-30 min until rice is done and chicken cooked.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE SIDES === -->
+
+      <div class="recipe-card" data-cat="side" data-name="Tabbouleh Salad">
+        <div class="recipe-header"><h3>Tabbouleh Salad</h3><span class="recipe-time">15 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Fresh, herby, bright. A classic Middle Eastern salad that goes with everything.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup cooked bulgur wheat (or quinoa)</li>
+              <li>Big bunch flat-leaf parsley, finely chopped</li>
+              <li>Handful fresh mint, chopped</li>
+              <li>3 tomatoes, diced small</li>
+              <li>1/2 cucumber, diced</li>
+              <li>3 tbsp olive oil</li>
+              <li>Juice of 1-2 lemons</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Combine all chopped ingredients with cooled bulgur.</li>
+              <li>Dress with olive oil, lemon juice, salt, pepper.</li>
+              <li>Let sit 10 min for flavours to meld. Serve.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Sesame Green Beans">
+        <div class="recipe-header"><h3>Sesame Green Beans</h3><span class="recipe-time">8 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Simple, crunchy, with a nutty Asian twist. A side that actually gets eaten.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>300g green beans, trimmed</li>
+              <li>1 tbsp sesame oil</li>
+              <li>1 tbsp coconut aminos</li>
+              <li>1 garlic clove, minced</li>
+              <li>Sesame seeds</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blanch beans 3 min in boiling water. Drain.</li>
+              <li>Heat sesame oil, toss beans with garlic 2 min.</li>
+              <li>Add coconut aminos. Sprinkle with sesame seeds.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Smashed Cucumber Salad">
+        <div class="recipe-header"><h3>Smashed Cucumber Salad</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Viral for a reason — smashing the cucumber helps it absorb the dressing. Refreshing and addictive.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 cucumbers</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 tbsp sesame oil</li>
+              <li>1 tbsp rice vinegar</li>
+              <li>1 tbsp coconut aminos</li>
+              <li>Chilli flakes, sesame seeds</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Smash cucumbers with the flat of a knife, then chop into chunks.</li>
+              <li>Toss with all other ingredients. Chill 10 min before serving.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Roasted Beetroot & Goat Cheese Salad">
+        <div class="recipe-header"><h3>Roasted Beetroot & Goat Cheese Salad</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>Earthy, creamy, crunchy. Beetroot is amazing for blood flow and skin health.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 beetroots, peeled and quartered</li>
+              <li>100g goat cheese, crumbled</li>
+              <li>Handful walnuts, toasted</li>
+              <li>Rocket leaves</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tbsp balsamic vinegar</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Toss beetroot in 1 tbsp oil, salt, pepper. Roast 200°C for 30 min.</li>
+              <li>Arrange rocket on plate, top with cooled beetroot.</li>
+              <li>Scatter goat cheese and walnuts.</li>
+              <li>Drizzle with remaining oil and balsamic.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="side" data-name="Sweet Potato Fries">
+        <div class="recipe-header"><h3>Crispy Sweet Potato Fries</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-side">Side</span></div>
+          <p>The trick to crispy sweet potato fries: cornstarch. Infinitely better than regular chips.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>2 large sweet potatoes, cut into fries</li>
+              <li>1 tbsp cornstarch</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1/2 tsp garlic powder</li>
+              <li>Salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 220°C.</li>
+              <li>Toss fries in oil, then cornstarch and spices.</li>
+              <li>Spread in single layer on 2 trays (don't overcrowd!).</li>
+              <li>Bake 25-30 min, flipping halfway, until crispy.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE DESSERTS === -->
+
+      <div class="recipe-card" data-cat="dessert" data-name="Carrot Cake (No Sugar)">
+        <div class="recipe-header"><h3>Carrot Cake (No Sugar)</h3><span class="recipe-time">50 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert / Cake</span></div>
+          <p><strong>Another perfect tea companion!</strong> Moist, spiced, with a cashew cream frosting that will blow your mind.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>3 large carrots, grated</li>
+              <li>150g ground almonds</li>
+              <li>100g oat flour</li>
+              <li>150g Medjool dates, pitted and blended</li>
+              <li>3 eggs</li>
+              <li>80ml coconut oil, melted</li>
+              <li>2 tsp cinnamon, 1 tsp ginger, 1/2 tsp nutmeg</li>
+              <li>1.5 tsp baking powder</li>
+              <li>50g walnuts, chopped</li>
+              <li><strong>Frosting:</strong> 1 cup cashews (soaked 4hrs), 2 tbsp coconut cream, 2 tbsp lemon juice, 1 tsp vanilla, 2 dates</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 170°C. Line a 20cm cake tin.</li>
+              <li>Mix dry: almonds, oat flour, baking powder, spices.</li>
+              <li>Mix wet: blended dates, eggs, coconut oil.</li>
+              <li>Combine wet and dry, fold in carrots and walnuts.</li>
+              <li>Pour into tin, bake 35-40 min until skewer comes out clean.</li>
+              <li>Cool completely. Blend all frosting ingredients until silky smooth.</li>
+              <li>Spread frosting on cooled cake. Top with extra walnuts.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Lemon Drizzle Loaf (No Sugar)">
+        <div class="recipe-header"><h3>Lemon Drizzle Loaf (No Sugar)</h3><span class="recipe-time">45 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert / Cake</span></div>
+          <p>Zesty, tangy, and moist. A British classic made clean — ideal with afternoon tea.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>200g ground almonds</li>
+              <li>50g coconut flour</li>
+              <li>4 eggs</li>
+              <li>100g Medjool dates, blended with 2 tbsp warm water</li>
+              <li>80ml melted coconut oil</li>
+              <li>Zest and juice of 2 lemons</li>
+              <li>1 tsp baking powder</li>
+              <li>1 tsp vanilla extract</li>
+              <li><strong>Drizzle:</strong> juice of 1 lemon + 1 tbsp raw honey, warmed</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 170°C. Line a loaf tin.</li>
+              <li>Beat eggs with date paste, coconut oil, lemon zest, vanilla.</li>
+              <li>Fold in almonds, coconut flour, baking powder.</li>
+              <li>Pour into tin. Bake 30-35 min.</li>
+              <li>While warm, poke holes with a skewer. Pour lemon-honey drizzle over.</li>
+              <li>Cool in tin. Slice and serve.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Peanut Butter Banana Ice Cream">
+        <div class="recipe-header"><h3>Peanut Butter Banana Ice Cream</h3><span class="recipe-time">5 min + freeze</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>One ingredient base: frozen bananas. Blend them and you get actual ice cream texture. No machine needed.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>3 frozen bananas (peel and freeze the night before)</li>
+              <li>2 tbsp natural peanut butter</li>
+              <li>1 tbsp raw cacao powder (optional)</li>
+              <li>Splash of almond milk if needed</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend frozen bananas in a food processor until creamy (push through the crumbly stage).</li>
+              <li>Add peanut butter and cacao, blend until smooth.</li>
+              <li>Eat immediately for soft-serve, or freeze 1 hour for scoopable.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Chocolate Chip Tahini Brownies">
+        <div class="recipe-header"><h3>Chocolate Chip Tahini Brownies</h3><span class="recipe-time">30 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Fudgy, rich, deeply chocolatey. Tahini gives an incredible nutty depth. Absolutely unreal with tea.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>200g Medjool dates, pitted</li>
+              <li>1/2 cup tahini</li>
+              <li>1/4 cup raw cacao powder</li>
+              <li>2 eggs</li>
+              <li>1 tsp vanilla extract</li>
+              <li>1/2 tsp baking powder</li>
+              <li>Pinch of salt</li>
+              <li>40g dark chocolate chips (85%+)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 175°C. Line a small square tin.</li>
+              <li>Blend dates, tahini, eggs, vanilla, cacao until smooth.</li>
+              <li>Mix in baking powder and salt. Fold in chocolate chips.</li>
+              <li>Pour into tin. Bake 18-22 min (slightly underdone is better — they firm up).</li>
+              <li>Cool completely before cutting. Sprinkle with flaky sea salt.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Berry Crumble">
+        <div class="recipe-header"><h3>Berry Crumble (No Sugar)</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>The ultimate British pud. Warm, fruity, with a crunchy oat topping. Serve with natural yoghurt.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>400g mixed berries (fresh or frozen)</li>
+              <li>1 tbsp lemon juice</li>
+              <li><strong>Crumble:</strong> 1 cup rolled oats, 1/2 cup ground almonds, 3 tbsp coconut oil (cold, cubed), 1 tsp cinnamon, 2 tbsp chopped pecans</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 190°C.</li>
+              <li>Toss berries with lemon juice in a baking dish.</li>
+              <li>Mix oats, almonds, cinnamon, pecans. Rub in coconut oil until crumbly.</li>
+              <li>Scatter crumble over fruit.</li>
+              <li>Bake 25-30 min until golden and bubbling.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Mango & Coconut Panna Cotta">
+        <div class="recipe-header"><h3>Mango & Coconut Panna Cotta</h3><span class="recipe-time">15 min + set</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Silky, wobbly, tropical. Feels fancy but it's dead simple. Mango provides all the sweetness.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 can full-fat coconut milk</li>
+              <li>1 ripe mango, blended</li>
+              <li>2 tsp gelatin powder (or agar agar for vegan)</li>
+              <li>1 tsp vanilla extract</li>
+              <li>Passion fruit to serve</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Warm coconut milk gently (don't boil). Sprinkle gelatin over, whisk until dissolved.</li>
+              <li>Stir in half the mango puree and vanilla.</li>
+              <li>Pour into 4 glasses/ramekins. Chill 4 hours until set.</li>
+              <li>Top with remaining mango puree and passion fruit seeds.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Stuffed Dates (3 Ways)">
+        <div class="recipe-header"><h3>Stuffed Dates (3 Ways)</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Nature's candy — stuffed and elevated. Each one is like a tiny, perfect truffle.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>12 Medjool dates, pitted</li>
+              <li><strong>Option 1:</strong> Almond butter + dark chocolate drizzle</li>
+              <li><strong>Option 2:</strong> Goat cheese + walnut + rosemary</li>
+              <li><strong>Option 3:</strong> Tahini + cacao nibs + sea salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Slit dates open along one side.</li>
+              <li>Stuff with your chosen filling.</li>
+              <li>Optional: freeze 30 min for a firmer, fudgier bite.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Oat Flour Chocolate Cake">
+        <div class="recipe-header"><h3>Oat Flour Chocolate Cake</h3><span class="recipe-time">40 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert / Cake</span></div>
+          <p><strong>The big one for tea time.</strong> Proper chocolate cake — dark, moist, rich — using only natural sweeteners.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>200g oat flour (blend rolled oats)</li>
+              <li>50g raw cacao powder</li>
+              <li>200g Medjool dates, blended with 100ml hot water</li>
+              <li>3 eggs</li>
+              <li>80ml melted coconut oil</li>
+              <li>1 tsp baking powder, 1/2 tsp baking soda</li>
+              <li>1 tsp vanilla</li>
+              <li>Pinch of salt</li>
+              <li><strong>Frosting:</strong> 1 avocado, 3 tbsp cacao, 3 dates blended, 1 tbsp coconut cream</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 170°C. Line a 20cm round tin.</li>
+              <li>Mix wet: date paste, eggs, coconut oil, vanilla.</li>
+              <li>Mix dry: oat flour, cacao, baking powder, baking soda, salt.</li>
+              <li>Combine wet and dry until just mixed.</li>
+              <li>Pour into tin. Bake 25-30 min until skewer comes mostly clean (slight fudge is good).</li>
+              <li>Cool completely. Blend frosting ingredients until silky. Spread on cake.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="dessert" data-name="Frozen Yoghurt Bark">
+        <div class="recipe-header"><h3>Frozen Yoghurt Bark</h3><span class="recipe-time">5 min + freeze</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-dessert">Dessert</span></div>
+          <p>Spread, freeze, snap. The satisfying crunch rivals any chocolate bar. Customise with whatever toppings you want.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>500g Greek yoghurt</li>
+              <li>1 tbsp raw honey (optional)</li>
+              <li>1 tsp vanilla extract</li>
+              <li>Toppings: berries, nuts, coconut flakes, dark choc chips, seeds</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix yoghurt with honey and vanilla.</li>
+              <li>Spread evenly on a lined baking tray.</li>
+              <li>Scatter toppings and press in gently.</li>
+              <li>Freeze 2-3 hours until solid. Break into shards.</li>
+              <li>Store in freezer. Grab a piece whenever you want something sweet.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE SNACKS === -->
+
+      <div class="recipe-card" data-cat="snack" data-name="Homemade Trail Mix">
+        <div class="recipe-header"><h3>Homemade Trail Mix</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Shop trail mixes are loaded with sugar-coated nuts and chocolate. Make your own in 5 minutes.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1/2 cup raw almonds</li>
+              <li>1/2 cup walnuts</li>
+              <li>1/4 cup pumpkin seeds</li>
+              <li>1/4 cup sunflower seeds</li>
+              <li>2 tbsp coconut flakes</li>
+              <li>2 tbsp cacao nibs</li>
+              <li>Small handful goji berries (optional)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Mix everything in a big container. Done.</li>
+              <li>Bag into individual portions for the week.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Avocado Toast (3 Ways)">
+        <div class="recipe-header"><h3>Avocado Toast (3 Ways)</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>The classic — elevated. Three flavour combos to keep it interesting all week.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>Sourdough or rye bread, toasted</li>
+              <li>1 avocado, mashed</li>
+              <li><strong>Classic:</strong> chilli flakes, lemon, salt, everything bagel seasoning</li>
+              <li><strong>Mediterranean:</strong> cherry tomatoes, feta, olive oil, oregano</li>
+              <li><strong>Protein:</strong> smoked salmon, capers, dill, squeeze of lemon</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Toast bread. Smash avocado on top. Add your chosen toppings.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Boiled Eggs with Everything Seasoning">
+        <div class="recipe-header"><h3>Boiled Eggs with Everything Seasoning</h3><span class="recipe-time">10 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Batch boil 6 eggs on Sunday. Best portable protein snack there is.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>6 eggs</li>
+              <li>Everything bagel seasoning (or make your own: sesame, poppy, garlic, onion, salt)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Boil eggs 7 min (jammy) or 10 min (hard). Ice bath to stop cooking.</li>
+              <li>Peel when ready to eat, sprinkle with seasoning and a pinch of flaky salt.</li>
+              <li>Store unpeeled in fridge up to 5 days.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Crispy Chickpeas">
+        <div class="recipe-header"><h3>Crispy Roasted Chickpeas</h3><span class="recipe-time">35 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Crunchy, addictive, high protein. The healthy crisp replacement you've been looking for.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 can chickpeas, drained and patted very dry</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1/2 tsp garlic powder</li>
+              <li>1/2 tsp cumin</li>
+              <li>Salt</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Preheat oven to 200°C. Drying them thoroughly is key to crispiness.</li>
+              <li>Toss with oil and spices. Spread in single layer on tray.</li>
+              <li>Bake 25-30 min, shaking tray every 10 min, until golden and crunchy.</li>
+              <li>Cool completely. They crisp up more as they cool.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Celery with Cream Cheese & Walnuts">
+        <div class="recipe-header"><h3>Celery with Cream Cheese & Walnuts</h3><span class="recipe-time">3 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Old school but effective. Crunchy, creamy, satisfying — and a great vehicle for healthy fats.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>4 celery sticks</li>
+              <li>2 tbsp full-fat cream cheese (or goat cheese)</li>
+              <li>Chopped walnuts</li>
+              <li>Optional: pinch of paprika</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Fill celery grooves with cream cheese. Top with walnuts and paprika.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="snack" data-name="Rice Cakes with Toppings">
+        <div class="recipe-header"><h3>Rice Cakes (4 Topping Ideas)</h3><span class="recipe-time">3 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-snack">Snack</span></div>
+          <p>Versatile, crunchy base for sweet or savoury toppings. Keep a pack in the cupboard always.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Toppings</h4>
+            <ul>
+              <li><strong>1.</strong> Almond butter + banana slices + cinnamon</li>
+              <li><strong>2.</strong> Avocado + egg + chilli flakes</li>
+              <li><strong>3.</strong> Cottage cheese + cucumber + everything seasoning</li>
+              <li><strong>4.</strong> Hummus + sun-dried tomatoes + rocket</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MORE DRINKS === -->
+
+      <div class="recipe-card" data-cat="drink" data-name="Homemade Ginger Shot">
+        <div class="recipe-header"><h3>Homemade Ginger Shot</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Anti-inflammatory bomb. Wake up your system better than coffee. Shop ginger shots cost a fortune — make your own.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>Large thumb of fresh ginger</li>
+              <li>1 lemon, juiced</li>
+              <li>Pinch of cayenne pepper</li>
+              <li>Splash of water</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend ginger with lemon juice and water. Strain through a sieve.</li>
+              <li>Pour into shot glasses. Add cayenne. Down it in one.</li>
+              <li>Batch-make and store in fridge up to 5 days.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Cinnamon Rooibos Latte">
+        <div class="recipe-header"><h3>Cinnamon Rooibos Latte</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Caffeine-free, naturally sweet, warming. Perfect evening drink when you'd normally reach for hot chocolate.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 rooibos tea bag</li>
+              <li>1 cup oat milk</li>
+              <li>1/2 tsp cinnamon</li>
+              <li>1/4 tsp vanilla extract</li>
+              <li>Optional: tiny drizzle of raw honey</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Brew rooibos in 1/3 cup hot water for 5 min (strong).</li>
+              <li>Heat and froth oat milk. Pour over tea.</li>
+              <li>Stir in cinnamon and vanilla. Dust with extra cinnamon.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Green Smoothie (doesn't taste green)">
+        <div class="recipe-header"><h3>Green Smoothie (Actually Tastes Good)</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>The banana and mango completely mask the spinach. Tastes tropical, looks healthy, is both.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>Big handful of spinach</li>
+              <li>1 frozen banana</li>
+              <li>1/2 cup frozen mango</li>
+              <li>1 cup unsweetened almond milk</li>
+              <li>1 tbsp chia seeds</li>
+              <li>Optional: 1 scoop unflavoured protein powder</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend everything until completely smooth. Drink immediately.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Hot Cacao (Healthy Hot Chocolate)">
+        <div class="recipe-header"><h3>Hot Cacao (Healthy Hot Chocolate)</h3><span class="recipe-time">5 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Rich, chocolatey, and full of antioxidants. Replaces sugar-laden hot chocolate completely.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 cup oat milk (or any unsweetened milk)</li>
+              <li>1 tbsp raw cacao powder</li>
+              <li>1/2 tsp cinnamon</li>
+              <li>1 Medjool date, pitted (or 1 tsp raw honey)</li>
+              <li>Pinch of sea salt</li>
+              <li>1 tsp coconut oil (optional — makes it extra creamy)</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Blend date (or honey) with a splash of warm milk until smooth.</li>
+              <li>Heat remaining milk. Whisk in cacao, cinnamon, salt, coconut oil.</li>
+              <li>Add date mixture and whisk. Pour into your favourite mug.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-cat="drink" data-name="Berry Kombucha Mocktail">
+        <div class="recipe-header"><h3>Berry Kombucha Mocktail</h3><span class="recipe-time">2 min</span></div>
+        <div class="recipe-body">
+          <div class="recipe-meta"><span class="tag-drink">Drink</span></div>
+          <p>Fizzy, pretty, and probiotic-rich. Perfect Friday night drink replacement.</p>
+          <button class="ingredients-toggle" onclick="toggleIngredients(this)">View Recipe &darr;</button>
+          <div class="ingredients-content">
+            <h4>Ingredients</h4>
+            <ul>
+              <li>1 bottle unflavoured or ginger kombucha</li>
+              <li>Handful frozen berries</li>
+              <li>Sprig of fresh mint</li>
+              <li>Squeeze of lime</li>
+              <li>Ice</li>
+            </ul>
+            <h4>Method</h4>
+            <ol>
+              <li>Muddle a few berries in a glass.</li>
+              <li>Add ice, pour kombucha over. Squeeze lime, add mint.</li>
+              <li>Top with remaining berries. Serve immediately.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOP SWAPS -->
+<section id="swaps">
+  <div class="container">
+    <div class="section-label">The Shop Guide</div>
+    <div class="section-title">Smart Swaps: What to Buy Instead</div>
+    <div class="section-subtitle">You don't have to give up the things you love — you just need better versions. Here's what to look for on the shelves.</div>
+
+    <div style="overflow-x:auto;margin-bottom:40px">
+      <table class="swap-table">
+        <thead>
+          <tr><th>Instead of This</th><th>Buy This</th><th>Why It's Better</th><th>Brands to Look For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bad">White/Brown Sugar</td><td class="good">Medjool Dates / Raw Honey / Coconut Sugar</td><td>Dates have fibre & minerals. Honey has antimicrobial properties. Coconut sugar has lower GI.</td><td>Any whole dates; Manuka or local raw honey</td></tr>
+          <tr><td class="bad">Fizzy Drinks / Soda</td><td class="good">Sparkling Water + Fresh Fruit</td><td>Zero sugar, still fizzy and refreshing</td><td>SodaStream, Dash Water, Ugly Drinks</td></tr>
+          <tr><td class="bad">Fruit Juice</td><td class="good">Whole Fruit or Infused Water</td><td>Juice strips out fibre and concentrates sugar. Whole fruit has fibre to slow absorption.</td><td>Just eat the fruit!</td></tr>
+          <tr><td class="bad">Chocolate Bars (Snickers, Mars etc.)</td><td class="good">85%+ Dark Chocolate</td><td>Rich in antioxidants, very low sugar, satisfies chocolate craving</td><td>Lindt 85%, Green & Black's 85%, Hu Kitchen</td></tr>
+          <tr><td class="bad">Sugary Yoghurt</td><td class="good">Plain Greek Yoghurt + Berries</td><td>Flavoured yoghurt can have 20g+ sugar. Plain Greek has protein and probiotics.</td><td>Fage 5%, Skyr, any plain full-fat Greek</td></tr>
+          <tr><td class="bad">Sugary Cereal / Granola</td><td class="good">Porridge Oats / Sugar-free Granola</td><td>Most granola is 25% sugar. Plain oats + your own toppings gives you control.</td><td>Plain rolled oats; Rude Health (some); make your own</td></tr>
+          <tr><td class="bad">White Bread</td><td class="good">Sourdough / Rye Bread</td><td>Real sourdough has lower GI, better for gut. Many white breads contain added sugar.</td><td>Any real bakery sourdough (check ingredients)</td></tr>
+          <tr><td class="bad">Ketchup / BBQ Sauce</td><td class="good">Mustard / Hot Sauce / Homemade Salsa</td><td>Ketchup is ~25% sugar. Mustard is virtually sugar-free.</td><td>Any Dijon/wholegrain mustard; Frank's Hot Sauce</td></tr>
+          <tr><td class="bad">Jam / Marmalade</td><td class="good">Mashed Avocado / Nut Butter</td><td>Jam is ~60% sugar. Nut butter has healthy fats and protein.</td><td>Meridian, Pip & Nut (no added sugar ones)</td></tr>
+          <tr><td class="bad">Biscuits / Cookies</td><td class="good">Oatcakes / Rice Cakes + Nut Butter</td><td>Whole grain base, no sugar, add your own toppings</td><td>Nairn's Oatcakes, Kallo Rice Cakes</td></tr>
+          <tr><td class="bad">Ice Cream</td><td class="good">Frozen Banana "Nice Cream" / Coconut Ice Cream</td><td>Blend frozen bananas for instant ice cream texture. Some coconut brands are sugar-free.</td><td>Booja Booja, or just DIY</td></tr>
+          <tr><td class="bad">Flavoured Coffee Drinks</td><td class="good">Black Coffee / Oat Milk Flat White</td><td>A Starbucks Frappuccino can have 50g+ sugar. Plain coffee with milk has zero.</td><td>Any cafe — just order simple</td></tr>
+          <tr><td class="bad">Energy/Protein Bars</td><td class="good">Whole Dates + Nuts / Homemade Bliss Balls</td><td>Most protein bars are candy bars in disguise. Check labels — many have 15g+ sugar.</td><td>Nakd bars (some), or make your own</td></tr>
+          <tr><td class="bad">Pasta Sauce (jar)</td><td class="good">Tinned Tomatoes + Own Seasoning</td><td>Jarred sauces often add sugar. Tinned tomatoes + garlic + basil + olive oil = better sauce.</td><td>Any tinned chopped tomatoes</td></tr>
+          <tr><td class="bad">Salad Dressing</td><td class="good">Olive Oil + Lemon + Salt + Pepper</td><td>Shop dressings are loaded with sugar and seed oils. Homemade takes 30 seconds.</td><td>Good quality olive oil; keep lemons stocked</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="font-size:1.6rem;margin-bottom:24px">Reading Labels: Sugar's 50+ Names</div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Obvious Names</h3>
+        <ul>
+          <li>Sugar, brown sugar, cane sugar</li>
+          <li>Corn syrup, high-fructose corn syrup</li>
+          <li>Dextrose, fructose, glucose</li>
+          <li>Sucrose, maltose, lactose</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sneaky Names</h3>
+        <ul>
+          <li>Agave nectar (very high fructose!)</li>
+          <li>Rice syrup, barley malt</li>
+          <li>Fruit juice concentrate</li>
+          <li>Maltodextrin, dextrin</li>
+          <li>Cane juice, evaporated cane juice</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>The 4g Rule</h3>
+        <ul>
+          <li><strong>4g of sugar = 1 teaspoon</strong></li>
+          <li>If a yoghurt has 20g sugar = 5 teaspoons</li>
+          <li>A can of Coke = nearly 10 teaspoons</li>
+          <li>Aim for under 5g per 100g in packaged foods</li>
+          <li>Check "of which sugars" on UK/EU labels</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEAL PLAN -->
+<section id="mealplan" style="background:var(--warm)">
+  <div class="container">
+    <div class="section-label">The Plan</div>
+    <div class="section-title">Sample 7-Day Sugar-Free Meal Plan</div>
+    <div class="section-subtitle">A practical week of eating to get you started. Everything uses recipes from above or simple combinations.</div>
+
+    <div class="week-grid">
+      <div class="day-card">
+        <h3>Monday</h3>
+        <h4>Breakfast</h4><p>Overnight oats with chia, banana, berries</p>
+        <h4>Lunch</h4><p>Turkey lettuce wraps with side salad</p>
+        <h4>Dinner</h4><p>Lemon herb chicken with roasted veg</p>
+        <h4>Snack</h4><p>Apple slices + almond butter</p>
+        <h4>Tea-time treat</h4><p>Slice of date & walnut cake with tea</p>
+      </div>
+      <div class="day-card">
+        <h3>Tuesday</h3>
+        <h4>Breakfast</h4><p>Veggie scrambled eggs with sourdough</p>
+        <h4>Lunch</h4><p>Leftover chicken with hummus & oatcakes</p>
+        <h4>Dinner</h4><p>Coconut lentil curry with brown rice</p>
+        <h4>Snack</h4><p>Spiced roasted nuts</p>
+        <h4>Tea-time treat</h4><p>Almond flour cookies with tea</p>
+      </div>
+      <div class="day-card">
+        <h3>Wednesday</h3>
+        <h4>Breakfast</h4><p>Berry smoothie bowl</p>
+        <h4>Lunch</h4><p>Leftover lentil curry</p>
+        <h4>Dinner</h4><p>Salmon with sweet potato & greens</p>
+        <h4>Snack</h4><p>Cucumber boats with tuna</p>
+        <h4>Tea-time treat</h4><p>Chocolate avocado mousse</p>
+      </div>
+      <div class="day-card">
+        <h3>Thursday</h3>
+        <h4>Breakfast</h4><p>Banana oat pancakes with berries</p>
+        <h4>Lunch</h4><p>Mediterranean stuffed peppers</p>
+        <h4>Dinner</h4><p>Beef stir-fry with cauliflower rice</p>
+        <h4>Snack</h4><p>Frozen banana bites</p>
+        <h4>Tea-time treat</h4><p>Banana bread slice with tea</p>
+      </div>
+      <div class="day-card">
+        <h3>Friday</h3>
+        <h4>Breakfast</h4><p>Overnight oats with chia</p>
+        <h4>Lunch</h4><p>Hummus with oatcakes & raw veg sticks</p>
+        <h4>Dinner</h4><p>Baked cod with herb crust & roasted cauliflower</p>
+        <h4>Snack</h4><p>Apple + almond butter</p>
+        <h4>Tea-time treat</h4><p>Coconut bliss balls with tea</p>
+      </div>
+      <div class="day-card">
+        <h3>Saturday</h3>
+        <h4>Breakfast</h4><p>Veggie scrambled eggs (big brunch portion)</p>
+        <h4>Lunch</h4><p>Turkey lettuce wraps</p>
+        <h4>Dinner</h4><p>Lemon herb chicken (make extra for Sunday)</p>
+        <h4>Snack</h4><p>Spiced nuts + 2 squares dark chocolate</p>
+        <h4>Tea-time treat</h4><p>Baked cinnamon apples with yoghurt</p>
+      </div>
+      <div class="day-card">
+        <h3>Sunday</h3>
+        <h4>Breakfast</h4><p>Banana oat pancakes (lazy morning)</p>
+        <h4>Lunch</h4><p>Leftover chicken + big salad</p>
+        <h4>Dinner</h4><p>Coconut lentil curry (batch cook for the week)</p>
+        <h4>Snack</h4><p>Golden turmeric latte</p>
+        <h4>Tea-time treat</h4><p>Date & walnut cake with tea</p>
+        <h4 style="color:var(--accent);margin-top:16px">Meal Prep</h4><p>Make bliss balls, overnight oats, spiced nuts, and batch curry for the week ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKIN & BRAIN -->
+<section id="skin">
+  <div class="container">
+    <div class="section-label">The Science</div>
+    <div class="section-title">Best Foods for Clear Skin & Sharp Brain</div>
+    <div class="section-subtitle">These specific nutrients and foods are backed by research for skin health and cognitive function.</div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-emoji">&#x1F41F;</div>
+        <h3>Omega-3 Fatty Acids</h3>
+        <p>Reduce inflammation, keep skin supple, and are essential for brain cell structure. Salmon, mackerel, sardines, walnuts, flaxseed, chia seeds.</p>
+        <div class="card-tag">Skin + Brain</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F952;</div>
+        <h3>Vitamin E</h3>
+        <p>Protects skin cells from oxidative damage. Avocados, almonds, sunflower seeds, spinach, olive oil.</p>
+        <div class="card-tag">Skin</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F9C0;</div>
+        <h3>Zinc</h3>
+        <p>Controls sebum production and helps skin heal. Deficiency is directly linked to acne. Pumpkin seeds, lentils, chickpeas, grass-fed beef, eggs.</p>
+        <div class="card-tag">Skin</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F4A7;</div>
+        <h3>Water & Hydration</h3>
+        <p>Dehydrated skin looks dull and ages faster. Aim for 2-3 litres daily. Herbal teas count. Coffee and alcohol don't.</p>
+        <div class="card-tag">Skin + Brain</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1FAD0;</div>
+        <h3>Gut-Friendly Foods</h3>
+        <p>The gut-skin axis is real. Probiotics (natural yoghurt, sauerkraut, kimchi) and prebiotics (garlic, onion, oats) improve skin from the inside.</p>
+        <div class="card-tag">Skin + Brain</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1FAD2;</div>
+        <h3>Antioxidants</h3>
+        <p>Fight free radicals that cause skin ageing and brain decline. Berries (especially blueberries), dark leafy greens, green tea, dark chocolate (85%+).</p>
+        <div class="card-tag">Skin + Brain</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F966;</div>
+        <h3>B Vitamins</h3>
+        <p>Essential for brain energy and focus. B12 and folate especially. Eggs, leafy greens, nutritional yeast, legumes.</p>
+        <div class="card-tag">Brain</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">&#x1F9C1;</div>
+        <h3>Complex Carbs</h3>
+        <p>Steady glucose supply for sustained brain function without crashes. Sweet potato, brown rice, oats, quinoa, legumes.</p>
+        <div class="card-tag">Brain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" style="background:var(--warm)">
+  <div class="container">
+    <div class="section-label">Battle Plan</div>
+    <div class="section-title">Practical Tips to Beat Sugar Cravings</div>
+    <div class="section-subtitle">Real strategies that work when the craving hits.</div>
+
+    <div class="tip-grid">
+      <div class="tip">
+        <h3>Always Eat Enough at Meals</h3>
+        <p>Sugar cravings spike when you're underfed. Make sure every meal has protein, healthy fat, and fibre. If you're properly full, the cake craving drops dramatically.</p>
+      </div>
+      <div class="tip">
+        <h3>Keep the Tea Ritual, Swap the Cake</h3>
+        <p>You don't need to give up your after-meal tea ritual. Replace the sugary cake with date & walnut cake, almond cookies, or a couple of squares of 85% dark chocolate. The ritual stays, the sugar goes.</p>
+      </div>
+      <div class="tip">
+        <h3>The 15-Minute Rule</h3>
+        <p>When a craving hits, set a timer for 15 minutes and do something else. 90% of the time, the craving passes. If it doesn't, have a healthy sweet option ready (bliss balls, fruit, dark chocolate).</p>
+      </div>
+      <div class="tip">
+        <h3>Meal Prep on Sundays</h3>
+        <p>Batch cook curry, make bliss balls, prep overnight oats, roast nuts. When healthy food is ready and convenient, you're 10x less likely to reach for junk.</p>
+      </div>
+      <div class="tip">
+        <h3>Don't Go Cold Turkey if It Fails</h3>
+        <p>If full elimination feels too hard, gradually reduce. Week 1: swap fizzy drinks. Week 2: swap breakfast. Week 3: swap snacks. Week 4: tackle desserts. Progress beats perfection.</p>
+      </div>
+      <div class="tip">
+        <h3>Sleep Is Non-Negotiable</h3>
+        <p>Poor sleep increases ghrelin (hunger hormone) and sugar cravings by up to 45%. 7-9 hours of sleep is the single most underrated anti-sugar weapon.</p>
+      </div>
+      <div class="tip">
+        <h3>Eat Fat, Don't Fear It</h3>
+        <p>Healthy fats (avocado, olive oil, nuts, eggs) keep you satisfied and stabilise blood sugar. Low-fat diets make sugar cravings worse because you're never truly satiated.</p>
+      </div>
+      <div class="tip">
+        <h3>Clear Out the Kitchen</h3>
+        <p>If it's in the house, you'll eat it. Replace sugary items one by one with the swaps from the shop guide above. Don't rely on willpower when you can rely on environment design.</p>
+      </div>
+      <div class="tip">
+        <h3>Track How You Feel, Not Calories</h3>
+        <p>Keep a simple note: energy levels, skin, mood, sleep quality. After 2 weeks sugar-free, reading back your notes will motivate you more than any article ever could.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label">Common Questions</div>
+    <div class="section-title">FAQ</div>
+    <div class="section-subtitle">Answers to the questions you're probably thinking right now.</div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is fruit sugar bad too?</div>
+        <div class="faq-a"><p>No. Whole fruit contains fibre, water, and nutrients that slow sugar absorption. The sugar in a whole apple behaves completely differently in your body than the sugar in apple juice or a biscuit. Eat whole fruit freely — just avoid fruit juice and dried fruit in large quantities (dried fruit is fine in moderation, like dates in recipes).</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What about artificial sweeteners (aspartame, sucralose)?</div>
+        <div class="faq-a"><p>Avoid them. While they have zero calories, research suggests they can disrupt gut bacteria, maintain sugar cravings by keeping your palate used to extreme sweetness, and may trigger insulin responses despite having no actual sugar. Stick to natural sweetness from whole foods.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is honey actually better than sugar?</div>
+        <div class="faq-a"><p>Raw honey has antimicrobial and anti-inflammatory properties that refined sugar doesn't. But it's still sugar to your body. Use it sparingly as a transition tool — a teaspoon in tea or in a recipe. The goal is to reduce dependence on all concentrated sweeteners over time.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I ever eat sugar again?</div>
+        <div class="faq-a"><p>This isn't about perfection or never eating cake again. Once you break the addiction cycle (2-4 weeks), occasional treats won't derail you. The difference is: an occasional slice of birthday cake vs. daily sugar hits. When you're no longer addicted, you can enjoy treats without them controlling you.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How long until I see skin improvements?</div>
+        <div class="faq-a"><p>Most people notice reduced redness and fewer new breakouts within 2-3 weeks. Significant skin texture and clarity improvements typically show at 4-6 weeks. Skin cell turnover takes about 28 days, so give it at least a full cycle. Combining sugar-free eating with proper hydration and omega-3s accelerates results.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if I slip up?</div>
+        <div class="faq-a"><p>Eat the next meal clean. That's it. One slip doesn't undo progress. The only real failure is using a slip as an excuse to quit entirely. Sugar addiction recovery isn't linear — expect setbacks and don't let them define your journey.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is this expensive?</div>
+        <div class="faq-a"><p>It's often cheaper. You're buying fewer packaged products, fewer takeaways, no fizzy drinks. Oats, lentils, tinned tomatoes, eggs, bananas, and frozen veg are among the cheapest foods in any shop. The recipes here are designed to be budget-friendly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>CleanFuel</strong> — Your guide to sugar-free living for clear skin and sharp thinking.</p>
+  <p>This is a personal reference guide, not medical advice. Consult a healthcare professional for specific dietary needs.</p>
+  <p style="margin-top:12px;font-size:.8rem;color:#aaa">Built with care. No cookies, no tracking, no sugar.</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// Nav scroll shadow
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 500);
+});
+
+// Toggle ingredients
+function toggleIngredients(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+  btn.textContent = content.classList.contains('open') ? 'Hide Recipe \u2191' : 'View Recipe \u2193';
+}
+
+// Filter recipes
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function filterRecipes() {
+  const q = document.getElementById('recipeSearch').value.toLowerCase();
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+  // Reset filter buttons
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+}
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
