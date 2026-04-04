@@ -62,13 +62,13 @@
   .recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
   .recipe-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s}
   .recipe-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .recipe-header{padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start}
-  .recipe-header h3{font-size:1.1rem;font-weight:700;flex:1}
-  .recipe-time{font-size:.78rem;color:var(--accent);background:var(--soft-green);padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:12px}
-  .recipe-protein{font-size:.72rem;color:#3a6ea5;background:#e3ecf6;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:6px;font-weight:600}
-  .recipe-cal{font-size:.72rem;color:#8a6d20;background:#fef3e2;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:6px;font-weight:600}
-  .recipe-img{width:100%;height:180px;object-fit:cover;display:block}
-  .recipe-img-placeholder{width:100%;height:180px;background:linear-gradient(135deg,var(--soft-green),var(--warm));display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.5}
+  .recipe-header{padding:20px 24px 0}
+  .recipe-header h3{font-size:1.15rem;font-weight:700;line-height:1.3;margin-bottom:10px}
+  .recipe-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .recipe-time{font-size:.72rem;color:var(--accent);background:var(--soft-green);padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:500}
+  .recipe-protein{font-size:.72rem;color:#3a6ea5;background:#e3ecf6;padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
+  .recipe-cal{font-size:.72rem;color:#8a6d20;background:#fef3e2;padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
+  .recipe-img{width:100%;height:200px;object-fit:cover;display:block}
   .recipe-body{padding:12px 24px 24px}
   .recipe-body p{color:var(--muted);font-size:.88rem;margin-bottom:12px;line-height:1.7}
   .recipe-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -3887,103 +3887,103 @@ function checkFood() {
 
 // ===== RECIPE NUTRITION & IMAGES =====
 (function() {
-  // [protein (g), calories (kcal), unsplash photo ID]
+  // [protein (g), calories (kcal), pexels photo ID]
   const recipeData = {
-    'Banana Oat Pancakes':                        [18, 320, 'TkzdkMnQucA'],
-    'Overnight Oats with Chia':                   [8,  280, 'kT-ZyaicMOo'],
-    'Veggie Scrambled Eggs':                      [22, 310, 'ekvhkmkCBnU'],
-    'Berry Smoothie Bowl':                        [6,  250, '6JhVpgmMRkI'],
-    'Sweet Potato Hash with Eggs':                [16, 350, 'WJOQolOE6Ds'],
-    'Coconut Flour Waffles':                      [24, 420, 'CRoAeTh5S_I'],
-    'Shakshuka (Baked Eggs in Tomato)':           [28, 350, 'O_CLjxjzN3M'],
-    'Chia Seed Pudding':                          [5,  220, 'mmnKA1jA07Q'],
-    'Egg Muffins (Meal Prep)':                    [48, 380, 'p-cOg_dyIH4'],
-    'Buckwheat Porridge':                         [10, 290, 'OfdDiqx8Cz8'],
-    'One-Pan Lemon Herb Chicken with Roasted Veg':[52, 480, 'sBKLiRceHzs'],
-    'Salmon with Sweet Potato & Greens':          [42, 450, 'awj7sRviVXo'],
-    'Turkey Mince Lettuce Wraps':                 [55, 380, 'PLyJqEJVre0'],
-    'Creamy Coconut Lentil Curry':                [28, 420, 'FIKD9t5_5zQ'],
-    'Mediterranean Stuffed Peppers':              [24, 390, 'v1UWXblLwno'],
-    'Beef & Vegetable Stir-Fry':                  [48, 420, 'SqYmTDQYMjo'],
-    'Baked Cod with Herb Crust':                  [38, 280, '8manzosDSGM'],
-    'Chicken & Vegetable Soup':                   [46, 320, 'jtUGx7sa94k'],
-    'Lamb Kofta with Tzatziki':                   [52, 480, 'KitsuneFox_'],
-    'Prawn & Courgette Noodles':                  [34, 280, 'fczKt_lGOog'],
-    'Thai Green Curry (from scratch)':            [40, 450, '-YHSwy6uqvk'],
-    'Cauliflower Mac & Cheese':                   [28, 480, 'MqT0asuoIcU'],
-    'Tuna Nicoise Salad':                         [48, 420, '1SPu0KT-Ejg'],
-    'Chicken Fajita Bowl':                        [50, 460, 'IGfIGP5ONV0'],
-    'Aubergine & Chickpea Tagine':                [18, 350, 'pEgsWN0Ic-E'],
-    'Pesto Chicken with Roasted Tomatoes':        [52, 450, 'BYENBiflgNM'],
-    'Black Bean & Sweet Potato Chilli':           [26, 380, 'bJhT_8nbUA0'],
-    'Garlic Butter Steak with Asparagus':         [54, 480, 'tNALoIZhqVM'],
-    'Mushroom Risotto':                           [16, 420, 'MNtag_eXMKw'],
-    'Baked Sweet Potato with Toppings':           [15, 350, 'EvoIiaIVRzU'],
-    'One-Pot Chicken & Rice':                     [48, 480, 'TkzdkMnQucA'],
-    'Roasted Cauliflower with Tahini':            [8,  180, '12eHC6FxPyg'],
-    'Garlic Butter Mushrooms':                    [5,  120, 'Yr4n8O3vqzA'],
-    'Simple Homemade Hummus':                     [12, 200, 'Ib6dcoJOaig'],
-    'Tabbouleh Salad':                            [7,  220, 'SJ7uORconic'],
+    'Banana Oat Pancakes':                        [18, 320, 2280545],
+    'Overnight Oats with Chia':                   [8,  280, 1640774],
+    'Veggie Scrambled Eggs':                      [22, 310, 566566],
+    'Berry Smoothie Bowl':                        [6,  250, 1099680],
+    'Sweet Potato Hash with Eggs':                [16, 350, 6294365],
+    'Coconut Flour Waffles':                      [24, 420, 376464],
+    'Shakshuka (Baked Eggs in Tomato)':           [28, 350, 7441761],
+    'Chia Seed Pudding':                          [5,  220, 4551975],
+    'Egg Muffins (Meal Prep)':                    [48, 380, 1437267],
+    'Buckwheat Porridge':                         [10, 290, 216951],
+    'One-Pan Lemon Herb Chicken with Roasted Veg':[52, 480, 2338407],
+    'Salmon with Sweet Potato & Greens':          [42, 450, 3763847],
+    'Turkey Mince Lettuce Wraps':                 [55, 380, 5836649],
+    'Creamy Coconut Lentil Curry':                [28, 420, 674574],
+    'Mediterranean Stuffed Peppers':              [24, 390, 5836362],
+    'Beef & Vegetable Stir-Fry':                  [48, 420, 2313686],
+    'Baked Cod with Herb Crust':                  [38, 280, 3655916],
+    'Chicken & Vegetable Soup':                   [46, 320, 539451],
+    'Lamb Kofta with Tzatziki':                   [52, 480, 6210747],
+    'Prawn & Courgette Noodles':                  [34, 280, 725992],
+    'Thai Green Curry (from scratch)':            [40, 450, 699953],
+    'Cauliflower Mac & Cheese':                   [28, 480, 1437267],
+    'Tuna Nicoise Salad':                         [48, 420, 1211887],
+    'Chicken Fajita Bowl':                        [50, 460, 1640777],
+    'Aubergine & Chickpea Tagine':                [18, 350, 674574],
+    'Pesto Chicken with Roasted Tomatoes':        [52, 450, 2741448],
+    'Black Bean & Sweet Potato Chilli':           [26, 380, 5737247],
+    'Garlic Butter Steak with Asparagus':         [54, 480, 3535383],
+    'Mushroom Risotto':                           [16, 420, 3590401],
+    'Baked Sweet Potato with Toppings':           [15, 350, 5836362],
+    'One-Pot Chicken & Rice':                     [48, 480, 723198],
+    'Roasted Cauliflower with Tahini':            [8,  180, 6316516],
+    'Garlic Butter Mushrooms':                    [5,  120, 36438],
+    'Simple Homemade Hummus':                     [12, 200, 1618898],
+    'Tabbouleh Salad':                            [7,  220, 1211887],
     'Sesame Green Beans':                         [3,  80,  null],
     'Smashed Cucumber Salad':                     [2,  60,  null],
-    'Roasted Beetroot & Goat Cheese Salad':       [14, 250, '0aJJEA7TpMP'],
+    'Roasted Beetroot & Goat Cheese Salad':       [14, 250, 1059905],
     'Sweet Potato Fries':                         [3,  220, null],
-    'Date & Walnut Cake (Tea-Time Special)':      [22, 320, 'u7rKgQp9BLw'],
-    'Banana Bread (No Sugar)':                    [14, 280, 'RUqoVelx59I'],
-    'Chocolate Avocado Mousse':                   [6,  250, 'UCMvOBOrvME'],
-    'Almond Flour Cookies':                       [16, 180, 'OlMVlKPsPS8'],
+    'Date & Walnut Cake (Tea-Time Special)':      [22, 320, 291528],
+    'Banana Bread (No Sugar)':                    [14, 280, 830894],
+    'Chocolate Avocado Mousse':                   [6,  250, 3026804],
+    'Almond Flour Cookies':                       [16, 180, 230325],
     'Baked Cinnamon Apples':                      [3,  150, null],
-    'Coconut Bliss Balls':                        [8,  140, 'sA3wymGqyYM'],
-    'Apple Slices with Almond Butter':            [7,  200, '3R0A2HyvIoc'],
-    'Spiced Roasted Nuts':                        [20, 280, '9aOswReDKPo'],
-    'Cucumber Boats with Tuna':                   [22, 180, 'NKr0qBAkU4s'],
+    'Coconut Bliss Balls':                        [8,  140, 3185509],
+    'Apple Slices with Almond Butter':            [7,  200, 1120970],
+    'Spiced Roasted Nuts':                        [20, 280, 1295572],
+    'Cucumber Boats with Tuna':                   [22, 180, 5836649],
     'Frozen Banana Bites':                        [3,  150, null],
-    'Homemade Trail Mix':                         [18, 260, '7kz9_GNaA1c'],
-    'Avocado Toast (3 Ways)':                     [10, 280, 'BjhUu6BpUZA'],
-    'Boiled Eggs with Everything Seasoning':      [36, 420, 'Q8Y0TJ3bYPE'],
-    'Crispy Chickpeas':                           [12, 200, 'dZSNHyjxt4w'],
-    'Celery with Cream Cheese & Walnuts':         [6,  150, 'krU1dBJGuhQ'],
-    'Rice Cakes with Toppings':                   [8,  180, 'JL_BhHWTfS4'],
+    'Homemade Trail Mix':                         [18, 260, 1295572],
+    'Avocado Toast (3 Ways)':                     [10, 280, 1351238],
+    'Boiled Eggs with Everything Seasoning':      [36, 420, 566566],
+    'Crispy Chickpeas':                           [12, 200, 6316516],
+    'Celery with Cream Cheese & Walnuts':         [6,  150, 8472852],
+    'Rice Cakes with Toppings':                   [8,  180, 1351238],
     'Golden Turmeric Latte':                      [2,  80,  null],
     'Cucumber Mint Infused Water':                [0,  10,  null],
     'Iced Matcha Latte':                          [2,  60,  null],
     'Homemade Ginger Shot':                       [0,  15,  null],
     'Cinnamon Rooibos Latte':                     [2,  70,  null],
-    'Green Smoothie (doesn\'t taste green)':      [6,  180, 'nTZOILVZhZM'],
+    'Green Smoothie (doesn\'t taste green)':      [6,  180, 1346347],
     'Hot Cacao (Healthy Hot Chocolate)':          [3,  120, null],
     'Berry Kombucha Mocktail':                    [1,  40,  null],
-    'Smoked Salmon & Cream Cheese Omelette':      [30, 340, 'dEU5KQk1RIM'],
-    'Turkish Eggs (Cilbir)':                      [24, 380, 'YAin2O6xLjI'],
-    'Protein Pancakes':                           [32, 350, 'jUPOXXRNdcA'],
-    'Harissa Chicken Traybake':                   [42, 440, 'C1fMH2Vej8A'],
-    'Greek Chicken & Orzo Bake':                  [48, 520, 'sBKLiRceHzs'],
-    'Teriyaki Salmon Bowl':                       [40, 480, 'awj7sRviVXo'],
-    'Spiced Lamb Shoulder with Root Veg':         [62, 550, 'UoRMDQV_rqg'],
-    'Chicken Shawarma Plate':                     [55, 460, 'PLyJqEJVre0'],
-    'Stuffed Courgette Boats':                    [38, 380, 'v1UWXblLwno'],
-    'Egg Fried Cauliflower Rice':                 [32, 320, 'SqYmTDQYMjo'],
-    'Moroccan Fish Stew':                         [36, 300, '8manzosDSGM'],
-    'Chicken & Broccoli Stir-Fry':                [50, 380, 'IGfIGP5ONV0'],
-    'Lentil Bolognese':                           [24, 400, 'FIKD9t5_5zQ'],
-    'Greek Salad':                                [8,  220, '1SPu0KT-Ejg'],
-    'Baba Ganoush':                               [6,  180, 'Ib6dcoJOaig'],
-    'Tahini Banana Bread':                        [16, 270, 'RUqoVelx59I'],
-    'Greek Yoghurt Cheesecake':                   [22, 280, 'kPxsqUGneXQ'],
-    'Almond Butter Fudge':                        [12, 200, 'sA3wymGqyYM'],
-    'Cottage Cheese & Fruit Bowl':                [26, 200, '6JhVpgmMRkI'],
-    'Protein Energy Balls':                       [18, 160, 'sA3wymGqyYM'],
-    'Smoked Salmon Cucumber Bites':               [20, 180, 'NKr0qBAkU4s'],
-    'Chocolate Peanut Butter Smoothie':           [18, 320, 'nTZOILVZhZM'],
-    'Mango Lassi (No Sugar)':                     [14, 220, 'YqH1JSmFzJo'],
-    'Carrot Cake (No Sugar)':                     [24, 340, 'u7rKgQp9BLw'],
-    'Lemon Drizzle Loaf (No Sugar)':              [20, 300, 'OlMVlKPsPS8'],
-    'Peanut Butter Banana Ice Cream':             [10, 220, 'UCMvOBOrvME'],
-    'Chocolate Chip Tahini Brownies':             [16, 260, 'bG5rhvRH0JM'],
-    'Berry Crumble':                              [10, 280, 'zRL-BipdCbE'],
-    'Mango & Coconut Panna Cotta':                [5,  220, 'kPxsqUGneXQ'],
-    'Stuffed Dates (3 Ways)':                     [6,  180, '9aOswReDKPo'],
-    'Oat Flour Chocolate Cake':                   [20, 320, 'bG5rhvRH0JM'],
-    'Frozen Yoghurt Bark':                        [18, 180, 'zRL-BipdCbE']
+    'Smoked Salmon & Cream Cheese Omelette':      [30, 340, 3763847],
+    'Turkish Eggs (Cilbir)':                      [24, 380, 566566],
+    'Protein Pancakes':                           [32, 350, 2280545],
+    'Harissa Chicken Traybake':                   [42, 440, 2338407],
+    'Greek Chicken & Orzo Bake':                  [48, 520, 723198],
+    'Teriyaki Salmon Bowl':                       [40, 480, 1640777],
+    'Spiced Lamb Shoulder with Root Veg':         [62, 550, 6210747],
+    'Chicken Shawarma Plate':                     [55, 460, 2741448],
+    'Stuffed Courgette Boats':                    [38, 380, 5836362],
+    'Egg Fried Cauliflower Rice':                 [32, 320, 2313686],
+    'Moroccan Fish Stew':                         [36, 300, 3655916],
+    'Chicken & Broccoli Stir-Fry':                [50, 380, 2313686],
+    'Lentil Bolognese':                           [24, 400, 1437267],
+    'Greek Salad':                                [8,  220, 1059905],
+    'Baba Ganoush':                               [6,  180, 1618898],
+    'Tahini Banana Bread':                        [16, 270, 830894],
+    'Greek Yoghurt Cheesecake':                   [22, 280, 1126359],
+    'Almond Butter Fudge':                        [12, 200, 3185509],
+    'Cottage Cheese & Fruit Bowl':                [26, 200, 1099680],
+    'Protein Energy Balls':                       [18, 160, 3185509],
+    'Smoked Salmon Cucumber Bites':               [20, 180, 3763847],
+    'Chocolate Peanut Butter Smoothie':           [18, 320, 1346347],
+    'Mango Lassi (No Sugar)':                     [14, 220, 1346347],
+    'Carrot Cake (No Sugar)':                     [24, 340, 291528],
+    'Lemon Drizzle Loaf (No Sugar)':              [20, 300, 830894],
+    'Peanut Butter Banana Ice Cream':             [10, 220, 3026804],
+    'Chocolate Chip Tahini Brownies':             [16, 260, 3026804],
+    'Berry Crumble':                              [10, 280, 1126359],
+    'Mango & Coconut Panna Cotta':                [5,  220, 1126359],
+    'Stuffed Dates (3 Ways)':                     [6,  180, 1295572],
+    'Oat Flour Chocolate Cake':                   [20, 320, 291528],
+    'Frozen Yoghurt Bark':                        [18, 180, 1099680]
   };
 
   const minProtein = 5;
@@ -3995,32 +3995,40 @@ function checkFood() {
       card.dataset.hiddenLowProtein = 'true';
       return;
     }
-    const [protein, cal, imgId] = data;
+    const [protein, cal, pexelsId] = data;
     card.dataset.protein = protein;
 
-    // Add image
-    if (imgId) {
+    // Add image from Pexels
+    if (pexelsId) {
       const img = document.createElement('img');
       img.className = 'recipe-img';
-      img.src = 'https://images.unsplash.com/photo-' + imgId + '?w=400&h=250&fit=crop&auto=format&q=75';
+      img.src = 'https://images.pexels.com/photos/' + pexelsId + '/pexels-photo-' + pexelsId + '.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop';
       img.alt = name;
       img.loading = 'lazy';
       img.onerror = function() { this.remove(); };
       card.insertBefore(img, card.firstChild);
     }
 
-    // Add badges
+    // Restructure header: title on own line, badges below
     const header = card.querySelector('.recipe-header');
     if (header) {
+      // Move the time span into a badges row
+      const timeSpan = header.querySelector('.recipe-time');
+      const badgesDiv = document.createElement('div');
+      badgesDiv.className = 'recipe-badges';
+      if (timeSpan) badgesDiv.appendChild(timeSpan);
+
       const protBadge = document.createElement('span');
       protBadge.className = 'recipe-protein';
       protBadge.textContent = protein + 'g protein';
-      header.appendChild(protBadge);
+      badgesDiv.appendChild(protBadge);
 
       const calBadge = document.createElement('span');
       calBadge.className = 'recipe-cal';
       calBadge.textContent = cal + ' kcal';
-      header.appendChild(calBadge);
+      badgesDiv.appendChild(calBadge);
+
+      header.appendChild(badgesDiv);
     }
   });
 })();
