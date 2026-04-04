@@ -91,15 +91,23 @@
   .recipe-comments h4{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:8px}
   .comment-list{max-height:200px;overflow-y:auto;margin-bottom:10px}
   .comment-item{background:var(--soft-green);border-radius:10px;padding:10px 14px;margin-bottom:6px;font-size:.82rem;color:var(--text);line-height:1.5}
-  .comment-item .comment-date{font-size:.7rem;color:var(--muted);margin-top:4px}
-  .comment-item .comment-delete{float:right;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;padding:0;font-family:inherit}
-  .comment-item .comment-delete:hover{color:#c0392b}
-  .comment-form{display:flex;gap:6px}
-  .comment-form input{flex:1;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.82rem;font-family:inherit;background:var(--card);color:var(--text);outline:none;transition:border-color .2s}
+  .comment-item .comment-author{font-weight:700;color:var(--accent);margin-bottom:2px}
+  .comment-item .comment-text{margin-bottom:4px}
+  .comment-item .comment-meta{display:flex;align-items:center;gap:8px;font-size:.7rem;color:var(--muted);margin-top:4px}
+  .comment-item .comment-action{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;padding:0;font-family:inherit}
+  .comment-item .comment-action:hover{color:var(--accent)}
+  .comment-item .comment-action.delete-btn:hover{color:#c0392b}
+  .comment-form{display:flex;gap:6px;flex-wrap:wrap}
+  .comment-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.82rem;font-family:inherit;background:var(--card);color:var(--text);outline:none;transition:border-color .2s}
+  .comment-form .name-input{flex:0 0 120px}
   .comment-form input:focus{border-color:var(--accent)}
   .comment-form button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600;transition:opacity .2s}
   .comment-form button:hover{opacity:.85}
   .no-comments{font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:8px}
+  .edit-form{display:flex;gap:6px;margin-top:6px}
+  .edit-form input{flex:1;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.8rem;font-family:inherit;background:var(--card);color:var(--text);outline:none}
+  .edit-form button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:inherit;font-weight:600}
+  .edit-form .cancel-edit{background:var(--border);color:var(--text)}
   .ingredients-content ul{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
   .ingredients-content ol{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
   .ingredients-content h4{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--text)}
@@ -3249,6 +3257,12 @@ function checkFood() {
       catch { return []; }
     }
 
+    function canEdit(timestamp) {
+      if (!timestamp) return false;
+      const oneHour = 60 * 60 * 1000;
+      return (Date.now() - timestamp) < oneHour;
+    }
+
     function renderComments() {
       const comments = getComments();
       if (comments.length === 0) {
@@ -3259,8 +3273,62 @@ function checkFood() {
       comments.forEach((c, idx) => {
         const item = document.createElement('div');
         item.className = 'comment-item';
+
+        const author = document.createElement('div');
+        author.className = 'comment-author';
+        author.textContent = c.name || 'Anonymous';
+        item.appendChild(author);
+
+        const textEl = document.createElement('div');
+        textEl.className = 'comment-text';
+        textEl.textContent = c.text;
+        if (c.edited) textEl.textContent += ' (edited)';
+        item.appendChild(textEl);
+
+        const meta = document.createElement('div');
+        meta.className = 'comment-meta';
+        meta.textContent = c.date;
+
+        if (canEdit(c.timestamp)) {
+          const editBtn = document.createElement('button');
+          editBtn.className = 'comment-action';
+          editBtn.textContent = 'edit';
+          editBtn.addEventListener('click', () => {
+            const existing = item.querySelector('.edit-form');
+            if (existing) { existing.remove(); return; }
+            const editForm = document.createElement('div');
+            editForm.className = 'edit-form';
+            const editInput = document.createElement('input');
+            editInput.type = 'text';
+            editInput.value = c.text;
+            editInput.maxLength = 300;
+            const saveBtn = document.createElement('button');
+            saveBtn.textContent = 'Save';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'cancel-edit';
+            cancelBtn.textContent = 'Cancel';
+            saveBtn.addEventListener('click', () => {
+              const newText = editInput.value.trim();
+              if (!newText) return;
+              const all = getComments();
+              all[idx].text = newText;
+              all[idx].edited = true;
+              localStorage.setItem(key + '_comments', JSON.stringify(all));
+              renderComments();
+            });
+            cancelBtn.addEventListener('click', () => editForm.remove());
+            editInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveBtn.click(); });
+            editForm.appendChild(editInput);
+            editForm.appendChild(saveBtn);
+            editForm.appendChild(cancelBtn);
+            item.appendChild(editForm);
+            editInput.focus();
+          });
+          meta.appendChild(editBtn);
+        }
+
         const del = document.createElement('button');
-        del.className = 'comment-delete';
+        del.className = 'comment-action delete-btn';
         del.textContent = 'delete';
         del.addEventListener('click', () => {
           const all = getComments();
@@ -3268,12 +3336,9 @@ function checkFood() {
           localStorage.setItem(key + '_comments', JSON.stringify(all));
           renderComments();
         });
-        item.textContent = c.text;
-        const dateEl = document.createElement('div');
-        dateEl.className = 'comment-date';
-        dateEl.textContent = c.date;
-        item.appendChild(dateEl);
-        item.prepend(del);
+        meta.appendChild(del);
+
+        item.appendChild(meta);
         commentList.appendChild(item);
       });
     }
@@ -3281,6 +3346,13 @@ function checkFood() {
 
     const form = document.createElement('div');
     form.className = 'comment-form';
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'name-input';
+    nameInput.placeholder = 'Your name';
+    nameInput.maxLength = 30;
+    const savedName = localStorage.getItem('cf_username');
+    if (savedName) nameInput.value = savedName;
     const input = document.createElement('input');
     input.type = 'text';
     input.placeholder = 'Add a comment...';
@@ -3290,9 +3362,11 @@ function checkFood() {
 
     function postComment() {
       const text = input.value.trim();
+      const commenterName = nameInput.value.trim();
       if (!text) return;
+      if (commenterName) localStorage.setItem('cf_username', commenterName);
       const comments = getComments();
-      comments.push({ text: text, date: new Date().toLocaleDateString() });
+      comments.push({ name: commenterName || 'Anonymous', text: text, date: new Date().toLocaleDateString(), timestamp: Date.now() });
       localStorage.setItem(key + '_comments', JSON.stringify(comments));
       input.value = '';
       renderComments();
@@ -3300,6 +3374,7 @@ function checkFood() {
     btn.addEventListener('click', postComment);
     input.addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
 
+    form.appendChild(nameInput);
     form.appendChild(input);
     form.appendChild(btn);
     commentsDiv.appendChild(form);
