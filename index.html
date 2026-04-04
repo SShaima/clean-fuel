@@ -233,9 +233,17 @@
   .checker-subtitle{color:var(--muted);font-size:.88rem;margin-bottom:20px}
   .active-conditions{margin-bottom:16px;font-size:.85rem;color:var(--accent);font-weight:500;display:none}
   .active-conditions span{background:var(--soft-green);padding:3px 10px;border-radius:99px;margin-left:6px;font-size:.78rem}
+
+  /* LANGUAGE SWITCHER */
+  .lang-switcher{display:flex;gap:4px;align-items:center;margin-left:4px}
+  .lang-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:all .2s;line-height:1}
+  .lang-btn:hover,.lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .goog-te-banner-frame,.skiptranslate{display:none!important}
+  body{top:0!important}
 </style>
 </head>
 <body>
+<div id="google_translate_element" style="display:none"></div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -251,6 +259,11 @@
       <a href="#skin">Skin & Brain</a>
       <a href="#tips">Tips</a>
       <a href="#faq">FAQ</a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLang('en', this)" title="English">EN</button>
+        <button class="lang-btn" onclick="switchLang('ru', this)" title="Русский">RU</button>
+        <button class="lang-btn" onclick="switchLang('uk', this)" title="Українська">UA</button>
+      </div>
       <button class="dark-toggle" onclick="document.body.classList.toggle('dark')" title="Toggle dark mode">&#9789;</button>
     </div>
   </div>
@@ -3459,6 +3472,43 @@ window.addEventListener('scroll', () => {
   });
 });
 </script>
+<script>
+// Language switcher using Google Translate
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,ru,uk',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+
+function switchLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (lang === 'en') {
+    // Reset to English — remove the Google Translate cookie and reload
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
+    location.reload();
+    return;
+  }
+
+  // Set the translate cookie and trigger translation
+  document.cookie = 'googtrans=/en/' + lang + '; path=/;';
+  document.cookie = 'googtrans=/en/' + lang + '; path=/; domain=.' + location.hostname;
+
+  // If Google Translate is already loaded, trigger it via the select element
+  const sel = document.querySelector('.goog-te-combo');
+  if (sel) {
+    sel.value = lang;
+    sel.dispatchEvent(new Event('change'));
+  } else {
+    location.reload();
+  }
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <script data-goatcounter="https://shaimaclean-fuel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
