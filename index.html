@@ -65,6 +65,7 @@
   .recipe-header{padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start}
   .recipe-header h3{font-size:1.1rem;font-weight:700;flex:1}
   .recipe-time{font-size:.78rem;color:var(--accent);background:var(--soft-green);padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:12px}
+  .recipe-protein{font-size:.72rem;color:#3a6ea5;background:#e3ecf6;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:6px;font-weight:600}
   .recipe-body{padding:12px 24px 24px}
   .recipe-body p{color:var(--muted);font-size:.88rem;margin-bottom:12px;line-height:1.7}
   .recipe-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -2715,6 +2716,7 @@ function filterCategory(cat, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.recipe-card').forEach(card => {
+    if (card.dataset.hiddenLowProtein) { card.style.display = 'none'; return; }
     card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
   });
 }
@@ -2722,6 +2724,7 @@ function filterCategory(cat, btn) {
 function filterRecipes() {
   const q = document.getElementById('recipeSearch').value.toLowerCase();
   document.querySelectorAll('.recipe-card').forEach(card => {
+    if (card.dataset.hiddenLowProtein) { card.style.display = 'none'; return; }
     const text = card.textContent.toLowerCase();
     card.style.display = text.includes(q) ? '' : 'none';
   });
@@ -3210,6 +3213,103 @@ function checkFood() {
 
   results.innerHTML = html;
 }
+
+// ===== PROTEIN DATA =====
+(function() {
+  const proteinData = {
+    'Banana Oat Pancakes': 18,
+    'Overnight Oats with Chia': 8,
+    'Veggie Scrambled Eggs': 22,
+    'Berry Smoothie Bowl': 6,
+    'Sweet Potato Hash with Eggs': 16,
+    'Coconut Flour Waffles': 24,
+    'Shakshuka (Baked Eggs in Tomato)': 28,
+    'Chia Seed Pudding': 5,
+    'Egg Muffins (Meal Prep)': 48,
+    'Buckwheat Porridge': 10,
+    'One-Pan Lemon Herb Chicken with Roasted Veg': 52,
+    'Salmon with Sweet Potato & Greens': 42,
+    'Turkey Mince Lettuce Wraps': 55,
+    'Creamy Coconut Lentil Curry': 28,
+    'Mediterranean Stuffed Peppers': 24,
+    'Beef & Vegetable Stir-Fry': 48,
+    'Baked Cod with Herb Crust': 38,
+    'Chicken & Vegetable Soup': 46,
+    'Lamb Kofta with Tzatziki': 52,
+    'Prawn & Courgette Noodles': 34,
+    'Thai Green Curry (from scratch)': 40,
+    'Cauliflower Mac & Cheese': 28,
+    'Tuna Nicoise Salad': 48,
+    'Chicken Fajita Bowl': 50,
+    'Aubergine & Chickpea Tagine': 18,
+    'Pesto Chicken with Roasted Tomatoes': 52,
+    'Black Bean & Sweet Potato Chilli': 26,
+    'Garlic Butter Steak with Asparagus': 54,
+    'Mushroom Risotto': 16,
+    'Baked Sweet Potato with Toppings': 15,
+    'One-Pot Chicken & Rice': 48,
+    'Roasted Cauliflower with Tahini': 8,
+    'Garlic Butter Mushrooms': 5,
+    'Simple Homemade Hummus': 12,
+    'Tabbouleh Salad': 7,
+    'Sesame Green Beans': 3,
+    'Smashed Cucumber Salad': 2,
+    'Roasted Beetroot & Goat Cheese Salad': 14,
+    'Sweet Potato Fries': 3,
+    'Date & Walnut Cake (Tea-Time Special)': 22,
+    'Banana Bread (No Sugar)': 14,
+    'Chocolate Avocado Mousse': 6,
+    'Almond Flour Cookies': 16,
+    'Baked Cinnamon Apples': 3,
+    'Coconut Bliss Balls': 8,
+    'Apple Slices with Almond Butter': 7,
+    'Spiced Roasted Nuts': 20,
+    'Cucumber Boats with Tuna': 22,
+    'Frozen Banana Bites': 3,
+    'Homemade Trail Mix': 18,
+    'Avocado Toast (3 Ways)': 10,
+    'Boiled Eggs with Everything Seasoning': 36,
+    'Crispy Chickpeas': 12,
+    'Celery with Cream Cheese & Walnuts': 6,
+    'Rice Cakes with Toppings': 8,
+    'Golden Turmeric Latte': 2,
+    'Cucumber Mint Infused Water': 0,
+    'Iced Matcha Latte': 2,
+    'Homemade Ginger Shot': 0,
+    'Cinnamon Rooibos Latte': 2,
+    'Green Smoothie (doesn\'t taste green)': 6,
+    'Hot Cacao (Healthy Hot Chocolate)': 3,
+    'Berry Kombucha Mocktail': 1,
+    'Carrot Cake (No Sugar)': 24,
+    'Lemon Drizzle Loaf (No Sugar)': 20,
+    'Peanut Butter Banana Ice Cream': 10,
+    'Chocolate Chip Tahini Brownies': 16,
+    'Berry Crumble': 10,
+    'Mango & Coconut Panna Cotta': 5,
+    'Stuffed Dates (3 Ways)': 6,
+    'Oat Flour Chocolate Cake': 20,
+    'Frozen Yoghurt Bark': 18
+  };
+
+  const minProtein = 5;
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    const name = card.dataset.name;
+    const protein = proteinData[name];
+    if (protein === undefined || protein < minProtein) {
+      card.style.display = 'none';
+      card.dataset.hiddenLowProtein = 'true';
+      return;
+    }
+    card.dataset.protein = protein;
+    const header = card.querySelector('.recipe-header');
+    if (header) {
+      const badge = document.createElement('span');
+      badge.className = 'recipe-protein';
+      badge.textContent = protein + 'g protein';
+      header.appendChild(badge);
+    }
+  });
+})();
 
 // ===== RATINGS & COMMENTS =====
 (function() {
