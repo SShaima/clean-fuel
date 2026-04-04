@@ -81,28 +81,31 @@
   .ingredients-content.open{max-height:5000px}
 
   /* RATING & COMMENTS */
-  .recipe-rating{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
-  .recipe-rating .stars{display:flex;gap:2px;cursor:pointer}
-  .recipe-rating .star{font-size:1.3rem;color:var(--border);transition:color .15s;cursor:pointer;background:none;border:none;padding:0;line-height:1}
-  .recipe-rating .star.filled{color:#e8b730}
-  .recipe-rating .star:hover,.recipe-rating .star.hovered{color:#e8b730}
-  .recipe-rating .rating-text{font-size:.78rem;color:var(--muted)}
-  .recipe-comments{margin-top:12px}
+  .avg-rating{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .avg-rating .avg-stars{color:#e8b730;font-size:.9rem;letter-spacing:1px}
+  .avg-rating .avg-text{font-size:.75rem;color:var(--muted)}
+  .recipe-comments{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
   .recipe-comments h4{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:8px}
-  .comment-list{max-height:200px;overflow-y:auto;margin-bottom:10px}
+  .comment-list{max-height:250px;overflow-y:auto;margin-bottom:10px}
   .comment-item{background:var(--soft-green);border-radius:10px;padding:10px 14px;margin-bottom:6px;font-size:.82rem;color:var(--text);line-height:1.5}
-  .comment-item .comment-author{font-weight:700;color:var(--accent);margin-bottom:2px}
+  .comment-item .comment-header{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .comment-item .comment-author{font-weight:700;color:var(--accent)}
+  .comment-item .comment-stars{color:#e8b730;font-size:.8rem;letter-spacing:1px}
   .comment-item .comment-text{margin-bottom:4px}
   .comment-item .comment-meta{display:flex;align-items:center;gap:8px;font-size:.7rem;color:var(--muted);margin-top:4px}
   .comment-item .comment-action{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;padding:0;font-family:inherit}
   .comment-item .comment-action:hover{color:var(--accent)}
   .comment-item .comment-action.delete-btn:hover{color:#c0392b}
-  .comment-form{display:flex;gap:6px;flex-wrap:wrap}
+  .comment-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .comment-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.82rem;font-family:inherit;background:var(--card);color:var(--text);outline:none;transition:border-color .2s}
   .comment-form .name-input{flex:0 0 120px}
   .comment-form input:focus{border-color:var(--accent)}
   .comment-form button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600;transition:opacity .2s}
   .comment-form button:hover{opacity:.85}
+  .form-stars{display:flex;gap:2px;align-items:center}
+  .form-stars .star{font-size:1.2rem;color:var(--border);cursor:pointer;background:none;border:none;padding:0;line-height:1;transition:color .15s}
+  .form-stars .star.filled{color:#e8b730}
+  .form-stars .star:hover,.form-stars .star.hovered{color:#e8b730}
   .no-comments{font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:8px}
   .edit-form{display:flex;gap:6px;margin-top:6px}
   .edit-form input{flex:1;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.8rem;font-family:inherit;background:var(--card);color:var(--text);outline:none}
@@ -3197,76 +3200,87 @@ function checkFood() {
 
 // ===== RATINGS & COMMENTS =====
 (function() {
+  const grid = document.getElementById('recipeGrid');
   const cards = document.querySelectorAll('.recipe-card');
+
+  function starString(rating, max) {
+    return '\u2605'.repeat(rating) + '\u2606'.repeat(max - rating);
+  }
+
+  function getComments(key) {
+    try { return JSON.parse(localStorage.getItem(key + '_comments') || '[]'); }
+    catch { return []; }
+  }
+
+  function getAvgRating(key) {
+    const comments = getComments(key);
+    const rated = comments.filter(c => c.rating && c.rating > 0);
+    if (rated.length === 0) return 0;
+    const sum = rated.reduce((a, c) => a + c.rating, 0);
+    return sum / rated.length;
+  }
+
+  function sortRecipes() {
+    const cardsArr = Array.from(grid.querySelectorAll('.recipe-card'));
+    cardsArr.sort((a, b) => {
+      const keyA = 'cf_' + a.dataset.name.replace(/\s+/g, '_').toLowerCase();
+      const keyB = 'cf_' + b.dataset.name.replace(/\s+/g, '_').toLowerCase();
+      return getAvgRating(keyB) - getAvgRating(keyA);
+    });
+    cardsArr.forEach(c => grid.appendChild(c));
+  }
+
   cards.forEach(card => {
     const name = card.dataset.name;
     const key = 'cf_' + name.replace(/\s+/g, '_').toLowerCase();
     const ingContent = card.querySelector('.ingredients-content');
-    if (!ingContent) return;
+    const recipeBody = card.querySelector('.recipe-body');
+    if (!ingContent || !recipeBody) return;
 
-    // Rating section
-    const ratingDiv = document.createElement('div');
-    ratingDiv.className = 'recipe-rating';
-    const starsDiv = document.createElement('div');
-    starsDiv.className = 'stars';
-    const saved = localStorage.getItem(key + '_rating');
-    const savedRating = saved ? parseInt(saved) : 0;
+    // Average rating display (shown on card, before the toggle button)
+    const avgDiv = document.createElement('div');
+    avgDiv.className = 'avg-rating';
+    const avgStarsEl = document.createElement('span');
+    avgStarsEl.className = 'avg-stars';
+    const avgTextEl = document.createElement('span');
+    avgTextEl.className = 'avg-text';
+    avgDiv.appendChild(avgStarsEl);
+    avgDiv.appendChild(avgTextEl);
+    const toggleBtn = recipeBody.querySelector('.ingredients-toggle');
+    if (toggleBtn) recipeBody.insertBefore(avgDiv, toggleBtn);
 
-    for (let i = 1; i <= 5; i++) {
-      const star = document.createElement('button');
-      star.className = 'star' + (i <= savedRating ? ' filled' : '');
-      star.innerHTML = '&#9733;';
-      star.dataset.value = i;
-      star.setAttribute('aria-label', 'Rate ' + i + ' star' + (i > 1 ? 's' : ''));
-      star.addEventListener('mouseenter', () => {
-        starsDiv.querySelectorAll('.star').forEach(s => {
-          s.classList.toggle('hovered', parseInt(s.dataset.value) <= i);
-        });
-      });
-      star.addEventListener('mouseleave', () => {
-        starsDiv.querySelectorAll('.star').forEach(s => s.classList.remove('hovered'));
-      });
-      star.addEventListener('click', () => {
-        localStorage.setItem(key + '_rating', i);
-        starsDiv.querySelectorAll('.star').forEach(s => {
-          s.classList.toggle('filled', parseInt(s.dataset.value) <= i);
-        });
-        ratingText.textContent = i + '/5';
-      });
-      starsDiv.appendChild(star);
+    function updateAvgDisplay() {
+      const avg = getAvgRating(key);
+      const comments = getComments(key);
+      const rated = comments.filter(c => c.rating && c.rating > 0);
+      if (rated.length === 0) {
+        avgStarsEl.textContent = '';
+        avgTextEl.textContent = 'No ratings yet';
+      } else {
+        avgStarsEl.textContent = starString(Math.round(avg), 5);
+        avgTextEl.textContent = avg.toFixed(1) + '/5 (' + rated.length + ' rating' + (rated.length !== 1 ? 's' : '') + ')';
+      }
     }
-
-    const ratingText = document.createElement('span');
-    ratingText.className = 'rating-text';
-    ratingText.textContent = savedRating ? savedRating + '/5' : 'Rate this recipe';
-    ratingDiv.appendChild(starsDiv);
-    ratingDiv.appendChild(ratingText);
-    ingContent.appendChild(ratingDiv);
+    updateAvgDisplay();
 
     // Comments section
     const commentsDiv = document.createElement('div');
     commentsDiv.className = 'recipe-comments';
-    commentsDiv.innerHTML = '<h4>Comments</h4>';
+    commentsDiv.innerHTML = '<h4>Reviews & Comments</h4>';
 
     const commentList = document.createElement('div');
     commentList.className = 'comment-list';
     commentsDiv.appendChild(commentList);
 
-    function getComments() {
-      try { return JSON.parse(localStorage.getItem(key + '_comments') || '[]'); }
-      catch { return []; }
-    }
-
     function canEdit(timestamp) {
       if (!timestamp) return false;
-      const oneHour = 60 * 60 * 1000;
-      return (Date.now() - timestamp) < oneHour;
+      return (Date.now() - timestamp) < 3600000;
     }
 
     function renderComments() {
-      const comments = getComments();
+      const comments = getComments(key);
       if (comments.length === 0) {
-        commentList.innerHTML = '<p class="no-comments">No comments yet. Be the first!</p>';
+        commentList.innerHTML = '<p class="no-comments">No reviews yet. Be the first!</p>';
         return;
       }
       commentList.innerHTML = '';
@@ -3274,16 +3288,27 @@ function checkFood() {
         const item = document.createElement('div');
         item.className = 'comment-item';
 
-        const author = document.createElement('div');
+        const header = document.createElement('div');
+        header.className = 'comment-header';
+        const author = document.createElement('span');
         author.className = 'comment-author';
         author.textContent = c.name || 'Anonymous';
-        item.appendChild(author);
+        header.appendChild(author);
+        if (c.rating) {
+          const cStars = document.createElement('span');
+          cStars.className = 'comment-stars';
+          cStars.textContent = starString(c.rating, 5);
+          header.appendChild(cStars);
+        }
+        item.appendChild(header);
 
-        const textEl = document.createElement('div');
-        textEl.className = 'comment-text';
-        textEl.textContent = c.text;
-        if (c.edited) textEl.textContent += ' (edited)';
-        item.appendChild(textEl);
+        if (c.text) {
+          const textEl = document.createElement('div');
+          textEl.className = 'comment-text';
+          textEl.textContent = c.text;
+          if (c.edited) textEl.textContent += ' (edited)';
+          item.appendChild(textEl);
+        }
 
         const meta = document.createElement('div');
         meta.className = 'comment-meta';
@@ -3300,7 +3325,7 @@ function checkFood() {
             editForm.className = 'edit-form';
             const editInput = document.createElement('input');
             editInput.type = 'text';
-            editInput.value = c.text;
+            editInput.value = c.text || '';
             editInput.maxLength = 300;
             const saveBtn = document.createElement('button');
             saveBtn.textContent = 'Save';
@@ -3309,8 +3334,7 @@ function checkFood() {
             cancelBtn.textContent = 'Cancel';
             saveBtn.addEventListener('click', () => {
               const newText = editInput.value.trim();
-              if (!newText) return;
-              const all = getComments();
+              const all = getComments(key);
               all[idx].text = newText;
               all[idx].edited = true;
               localStorage.setItem(key + '_comments', JSON.stringify(all));
@@ -3331,10 +3355,12 @@ function checkFood() {
         del.className = 'comment-action delete-btn';
         del.textContent = 'delete';
         del.addEventListener('click', () => {
-          const all = getComments();
+          const all = getComments(key);
           all.splice(idx, 1);
           localStorage.setItem(key + '_comments', JSON.stringify(all));
           renderComments();
+          updateAvgDisplay();
+          sortRecipes();
         });
         meta.appendChild(del);
 
@@ -3344,8 +3370,10 @@ function checkFood() {
     }
     renderComments();
 
+    // Comment form with inline star picker
     const form = document.createElement('div');
     form.className = 'comment-form';
+
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.className = 'name-input';
@@ -3353,9 +3381,38 @@ function checkFood() {
     nameInput.maxLength = 30;
     const savedName = localStorage.getItem('cf_username');
     if (savedName) nameInput.value = savedName;
+
+    const formStars = document.createElement('div');
+    formStars.className = 'form-stars';
+    let selectedRating = 0;
+    for (let i = 1; i <= 5; i++) {
+      const s = document.createElement('button');
+      s.className = 'star';
+      s.innerHTML = '\u2606';
+      s.dataset.value = i;
+      s.setAttribute('aria-label', i + ' star' + (i > 1 ? 's' : ''));
+      s.addEventListener('mouseenter', () => {
+        formStars.querySelectorAll('.star').forEach(x => {
+          x.classList.toggle('hovered', parseInt(x.dataset.value) <= i);
+        });
+      });
+      s.addEventListener('mouseleave', () => {
+        formStars.querySelectorAll('.star').forEach(x => x.classList.remove('hovered'));
+      });
+      s.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectedRating = i;
+        formStars.querySelectorAll('.star').forEach(x => {
+          x.classList.toggle('filled', parseInt(x.dataset.value) <= i);
+          x.innerHTML = parseInt(x.dataset.value) <= i ? '\u2605' : '\u2606';
+        });
+      });
+      formStars.appendChild(s);
+    }
+
     const input = document.createElement('input');
     input.type = 'text';
-    input.placeholder = 'Add a comment...';
+    input.placeholder = 'Add a comment (optional)...';
     input.maxLength = 300;
     const btn = document.createElement('button');
     btn.textContent = 'Post';
@@ -3363,23 +3420,31 @@ function checkFood() {
     function postComment() {
       const text = input.value.trim();
       const commenterName = nameInput.value.trim();
-      if (!text) return;
+      if (!text && !selectedRating) return;
       if (commenterName) localStorage.setItem('cf_username', commenterName);
-      const comments = getComments();
-      comments.push({ name: commenterName || 'Anonymous', text: text, date: new Date().toLocaleDateString(), timestamp: Date.now() });
+      const comments = getComments(key);
+      comments.push({ name: commenterName || 'Anonymous', text: text, rating: selectedRating, date: new Date().toLocaleDateString(), timestamp: Date.now() });
       localStorage.setItem(key + '_comments', JSON.stringify(comments));
       input.value = '';
+      selectedRating = 0;
+      formStars.querySelectorAll('.star').forEach(x => { x.classList.remove('filled'); x.innerHTML = '\u2606'; });
       renderComments();
+      updateAvgDisplay();
+      sortRecipes();
     }
     btn.addEventListener('click', postComment);
     input.addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
 
     form.appendChild(nameInput);
+    form.appendChild(formStars);
     form.appendChild(input);
     form.appendChild(btn);
     commentsDiv.appendChild(form);
     ingContent.appendChild(commentsDiv);
   });
+
+  // Initial sort by rating
+  sortRecipes();
 })();
 
 // Active nav link
