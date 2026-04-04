@@ -28,12 +28,17 @@
   .mobile-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text)}
 
   /* HERO */
-  .hero{padding:140px 24px 80px;text-align:center;background:linear-gradient(180deg,var(--warm) 0%,var(--bg) 100%)}
-  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:20px;max-width:800px;margin-left:auto;margin-right:auto}
+  .hero{padding:160px 24px 100px;text-align:center;background:linear-gradient(135deg,var(--warm) 0%,var(--soft-green) 50%,var(--bg) 100%);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(74,124,89,.12) 0%,transparent 70%);border-radius:50%}
+  .hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(194,149,107,.1) 0%,transparent 70%);border-radius:50%}
+  .hero-byline{font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;line-height:1.12;margin-bottom:24px;max-width:800px;margin-left:auto;margin-right:auto}
   .hero h1 em{color:var(--accent);font-style:italic}
-  .hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 32px;line-height:1.8}
-  .hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
-  .hero-tags span{background:var(--soft-green);color:var(--accent);padding:8px 18px;border-radius:99px;font-size:.85rem;font-weight:500}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:580px;margin:0 auto 36px;line-height:1.8}
+  .hero-tags{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+  .hero-tags span{background:var(--card);color:var(--accent);padding:10px 20px;border-radius:99px;font-size:.85rem;font-weight:600;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:all .2s}
+  .hero-tags span:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .hero-divider{width:60px;height:3px;background:var(--accent);border-radius:99px;margin:0 auto 28px}
   .scroll-btn{display:inline-block;padding:14px 36px;background:var(--accent);color:#fff;text-decoration:none;border-radius:99px;font-weight:600;font-size:.95rem;transition:all .25s;border:none;cursor:pointer}
   .scroll-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(74,124,89,.3)}
 
@@ -73,7 +78,28 @@
   .ingredients-toggle{background:none;border:1px solid var(--border);border-radius:10px;padding:10px 16px;width:100%;text-align:left;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--text);transition:all .2s;font-family:inherit}
   .ingredients-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .ingredients-content{max-height:0;overflow:hidden;transition:max-height .4s ease}
-  .ingredients-content.open{max-height:1200px}
+  .ingredients-content.open{max-height:5000px}
+
+  /* RATING & COMMENTS */
+  .recipe-rating{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .recipe-rating .stars{display:flex;gap:2px;cursor:pointer}
+  .recipe-rating .star{font-size:1.3rem;color:var(--border);transition:color .15s;cursor:pointer;background:none;border:none;padding:0;line-height:1}
+  .recipe-rating .star.filled{color:#e8b730}
+  .recipe-rating .star:hover,.recipe-rating .star.hovered{color:#e8b730}
+  .recipe-rating .rating-text{font-size:.78rem;color:var(--muted)}
+  .recipe-comments{margin-top:12px}
+  .recipe-comments h4{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:8px}
+  .comment-list{max-height:200px;overflow-y:auto;margin-bottom:10px}
+  .comment-item{background:var(--soft-green);border-radius:10px;padding:10px 14px;margin-bottom:6px;font-size:.82rem;color:var(--text);line-height:1.5}
+  .comment-item .comment-date{font-size:.7rem;color:var(--muted);margin-top:4px}
+  .comment-item .comment-delete{float:right;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;padding:0;font-family:inherit}
+  .comment-item .comment-delete:hover{color:#c0392b}
+  .comment-form{display:flex;gap:6px}
+  .comment-form input{flex:1;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.82rem;font-family:inherit;background:var(--card);color:var(--text);outline:none;transition:border-color .2s}
+  .comment-form input:focus{border-color:var(--accent)}
+  .comment-form button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600;transition:opacity .2s}
+  .comment-form button:hover{opacity:.85}
+  .no-comments{font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:8px}
   .ingredients-content ul{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
   .ingredients-content ol{padding:16px 0 8px 20px;font-size:.85rem;color:var(--muted);line-height:2}
   .ingredients-content h4{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--text)}
@@ -111,13 +137,6 @@
   .tip h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
   .tip p{font-size:.88rem;color:var(--muted);line-height:1.7}
 
-  /* TIMELINE / JOURNEY */
-  .journey{position:relative;padding-left:40px}
-  .journey::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--border)}
-  .journey-step{position:relative;margin-bottom:36px}
-  .journey-step::before{content:'';position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-  .journey-step h3{font-size:1rem;font-weight:700;margin-bottom:4px}
-  .journey-step p{color:var(--muted);font-size:.9rem;line-height:1.7}
 
   /* ACCORDION */
   .faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:var(--card)}
@@ -215,7 +234,6 @@
     <div class="nav-links">
       <a href="#checker">Food Checker</a>
       <a href="#why">Why Quit Sugar</a>
-      <a href="#journey">Your Journey</a>
       <a href="#recipes">Recipes</a>
       <a href="#swaps">Shop Swaps</a>
       <a href="#mealplan">Meal Plan</a>
@@ -229,8 +247,10 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-byline">By Shaima</div>
   <h1>Break Free from Sugar. <em>Feel the Difference.</em></h1>
-  <p>A complete guide to eating clean — with real recipes, shop alternatives, and a roadmap to clearer skin and sharper thinking. No fads, no deprivation, just real food.</p>
+  <div class="hero-divider"></div>
+  <p>Your complete guide to eating clean — real recipes, smarter shopping, and a path to clearer skin and sharper thinking. No fads, no deprivation, just real food.</p>
   <div class="hero-tags">
     <span>Clear Skin</span>
     <span>Mental Clarity</span>
@@ -337,36 +357,6 @@
   </div>
 </section>
 
-<!-- JOURNEY TIMELINE -->
-<section id="journey">
-  <div class="container">
-    <div class="section-label">The Roadmap</div>
-    <div class="section-title">What to Expect When You Quit Sugar</div>
-    <div class="section-subtitle">Your body will adjust. Here's a realistic timeline so you know what's coming.</div>
-    <div class="journey">
-      <div class="journey-step">
-        <h3>Days 1-3: The Hardest Part</h3>
-        <p>Strong cravings, headaches, irritability, low energy. This is sugar withdrawal — your dopamine system is recalibrating. Stay hydrated, eat filling meals with protein and healthy fats. Keep fruit on hand for when cravings hit hardest.</p>
-      </div>
-      <div class="journey-step">
-        <h3>Days 4-7: Cravings Start Shifting</h3>
-        <p>Cravings reduce in intensity. You might feel tired or foggy still, but meals start tasting richer. Your palate is resetting. Natural sweetness in fruit, sweet potato, and carrots becomes more noticeable.</p>
-      </div>
-      <div class="journey-step">
-        <h3>Week 2: Energy Stabilises</h3>
-        <p>No more afternoon crashes. Consistent, even energy through the day. Sleep often improves. Skin may temporarily break out as toxins clear — this is normal and passes quickly.</p>
-      </div>
-      <div class="journey-step">
-        <h3>Week 3-4: Visible Skin Changes</h3>
-        <p>Less inflammation, fewer new breakouts, skin tone begins evening out. Mental clarity sharpens noticeably. You stop thinking about sweets constantly. Food tastes more vibrant.</p>
-      </div>
-      <div class="journey-step">
-        <h3>Month 2+: The New Normal</h3>
-        <p>Sugar-laden foods start tasting "too sweet." Your baseline energy, focus, and skin quality are noticeably better. The occasional treat doesn't derail you because the addiction cycle is broken.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- RECIPES -->
 <section id="recipes" style="background:var(--warm)">
@@ -3196,6 +3186,126 @@ function checkFood() {
 
   results.innerHTML = html;
 }
+
+// ===== RATINGS & COMMENTS =====
+(function() {
+  const cards = document.querySelectorAll('.recipe-card');
+  cards.forEach(card => {
+    const name = card.dataset.name;
+    const key = 'cf_' + name.replace(/\s+/g, '_').toLowerCase();
+    const ingContent = card.querySelector('.ingredients-content');
+    if (!ingContent) return;
+
+    // Rating section
+    const ratingDiv = document.createElement('div');
+    ratingDiv.className = 'recipe-rating';
+    const starsDiv = document.createElement('div');
+    starsDiv.className = 'stars';
+    const saved = localStorage.getItem(key + '_rating');
+    const savedRating = saved ? parseInt(saved) : 0;
+
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('button');
+      star.className = 'star' + (i <= savedRating ? ' filled' : '');
+      star.innerHTML = '&#9733;';
+      star.dataset.value = i;
+      star.setAttribute('aria-label', 'Rate ' + i + ' star' + (i > 1 ? 's' : ''));
+      star.addEventListener('mouseenter', () => {
+        starsDiv.querySelectorAll('.star').forEach(s => {
+          s.classList.toggle('hovered', parseInt(s.dataset.value) <= i);
+        });
+      });
+      star.addEventListener('mouseleave', () => {
+        starsDiv.querySelectorAll('.star').forEach(s => s.classList.remove('hovered'));
+      });
+      star.addEventListener('click', () => {
+        localStorage.setItem(key + '_rating', i);
+        starsDiv.querySelectorAll('.star').forEach(s => {
+          s.classList.toggle('filled', parseInt(s.dataset.value) <= i);
+        });
+        ratingText.textContent = i + '/5';
+      });
+      starsDiv.appendChild(star);
+    }
+
+    const ratingText = document.createElement('span');
+    ratingText.className = 'rating-text';
+    ratingText.textContent = savedRating ? savedRating + '/5' : 'Rate this recipe';
+    ratingDiv.appendChild(starsDiv);
+    ratingDiv.appendChild(ratingText);
+    ingContent.appendChild(ratingDiv);
+
+    // Comments section
+    const commentsDiv = document.createElement('div');
+    commentsDiv.className = 'recipe-comments';
+    commentsDiv.innerHTML = '<h4>Comments</h4>';
+
+    const commentList = document.createElement('div');
+    commentList.className = 'comment-list';
+    commentsDiv.appendChild(commentList);
+
+    function getComments() {
+      try { return JSON.parse(localStorage.getItem(key + '_comments') || '[]'); }
+      catch { return []; }
+    }
+
+    function renderComments() {
+      const comments = getComments();
+      if (comments.length === 0) {
+        commentList.innerHTML = '<p class="no-comments">No comments yet. Be the first!</p>';
+        return;
+      }
+      commentList.innerHTML = '';
+      comments.forEach((c, idx) => {
+        const item = document.createElement('div');
+        item.className = 'comment-item';
+        const del = document.createElement('button');
+        del.className = 'comment-delete';
+        del.textContent = 'delete';
+        del.addEventListener('click', () => {
+          const all = getComments();
+          all.splice(idx, 1);
+          localStorage.setItem(key + '_comments', JSON.stringify(all));
+          renderComments();
+        });
+        item.textContent = c.text;
+        const dateEl = document.createElement('div');
+        dateEl.className = 'comment-date';
+        dateEl.textContent = c.date;
+        item.appendChild(dateEl);
+        item.prepend(del);
+        commentList.appendChild(item);
+      });
+    }
+    renderComments();
+
+    const form = document.createElement('div');
+    form.className = 'comment-form';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Add a comment...';
+    input.maxLength = 300;
+    const btn = document.createElement('button');
+    btn.textContent = 'Post';
+
+    function postComment() {
+      const text = input.value.trim();
+      if (!text) return;
+      const comments = getComments();
+      comments.push({ text: text, date: new Date().toLocaleDateString() });
+      localStorage.setItem(key + '_comments', JSON.stringify(comments));
+      input.value = '';
+      renderComments();
+    }
+    btn.addEventListener('click', postComment);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
+
+    form.appendChild(input);
+    form.appendChild(btn);
+    commentsDiv.appendChild(form);
+    ingContent.appendChild(commentsDiv);
+  });
+})();
 
 // Active nav link
 const sections = document.querySelectorAll('section[id]');
