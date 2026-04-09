@@ -68,7 +68,6 @@
   .recipe-time{font-size:.72rem;color:var(--accent);background:var(--soft-green);padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:500}
   .recipe-protein{font-size:.72rem;color:#3a6ea5;background:#e3ecf6;padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
   .recipe-cal{font-size:.72rem;color:#8a6d20;background:#fef3e2;padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
-  .recipe-img{width:100%;height:200px;object-fit:cover;display:block}
   .recipe-body{padding:12px 24px 24px}
   .recipe-body p{color:var(--muted);font-size:.88rem;margin-bottom:12px;line-height:1.7}
   .recipe-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -3425,16 +3424,6 @@ function filterRecipes() {
     const [protein, cal, pexelsId] = data;
     card.dataset.protein = protein;
 
-    // Add image from Pexels
-    if (pexelsId) {
-      const img = document.createElement('img');
-      img.className = 'recipe-img';
-      img.src = 'https://images.pexels.com/photos/' + pexelsId + '/pexels-photo-' + pexelsId + '.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop';
-      img.alt = name;
-      img.loading = 'lazy';
-      img.onerror = function() { this.remove(); };
-      card.insertBefore(img, card.firstChild);
-    }
 
     // Restructure header: title on own line, badges below
     const header = card.querySelector('.recipe-header');
